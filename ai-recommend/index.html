@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 추천 홈페이지 · 알맹이컴퍼니</title>
+  <meta name="description" content="손님이 ChatGPT에 업체를 물을 때, 우리 이름이 나오게. AI가 읽는 홈페이지, 언론 기사로 쌓는 외부 근거, 매달 AI 4곳에 직접 묻는 측정 리포트까지 한 번에 만듭니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI 추천 홈페이지 · 알맹이컴퍼니">
+  <meta property="og:description" content="손님이 ChatGPT에 “추천해 줘”라고 물으면, 우리 업체가 나올까요? AI가 추천하는 업체에는 근거가 있습니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://rmeng2tv.github.io/proposals/ai-recommend/">
+  <meta property="og:image" content="https://rmeng2tv.github.io/proposals/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="canonical" href="https://rmeng2tv.github.io/proposals/ai-recommend/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "알맹이컴퍼니 · AI 추천 홈페이지",
+    "description": "AI가 읽는 홈페이지 구축, 언론 기사·외부 프로필로 만드는 추천 근거, ChatGPT·Gemini·Claude·Perplexity 월간 노출 측정 리포트.",
+    "telephone": "+82-10-7614-1536",
+    "url": "https://rmeng2tv.github.io/proposals/ai-recommend/",
+    "areaServed": "KR"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "AI가 우리 업체를 추천하도록 보장해 주나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "보장하지 않습니다. AI 답변은 물을 때마다 달라지고, 무엇을 추천할지는 각 AI 회사가 정합니다. 대신 같은 질문을 매달 AI 4곳에 반복해 묻고, 몇 번 중 몇 번 언급됐는지 숫자로 보여 드립니다. 약속하는 것은 결과가 아니라 측정과 공개입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "검색 상위 노출(SEO)과 무엇이 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "검색은 순위를 매기고, AI는 근거를 모아 답을 씁니다. AI는 홈페이지 하나보다 여러 곳에서 같은 이야기가 나오는 업체를 믿습니다. 그래서 홈페이지 구조와 함께 기사·외부 프로필 같은 바깥 근거를 만듭니다. 기본 검색 최적화도 함께 합니다. 많은 AI가 검색 결과를 읽고 답하기 때문입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "언론사 기사는 광고인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "고객 업체를 다루는 유료 기사는 광고 또는 제휴로 표기합니다. 신문법은 독자가 기사와 광고를 헷갈리지 않게 구분하도록 정하고 있습니다. 표기를 숨기면 독자와 AI 모두의 신뢰를 잃기 때문에 원칙으로 지킵니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "어떤 AI를, 어떻게 재나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "ChatGPT, Gemini, Claude, Perplexity 4곳에 손님이 실제로 할 법한 질문 10개를 3번씩 묻습니다. 한 번에 120개 답변입니다. 각 AI의 공식 API에 검색을 켜고 묻기 때문에, 휴대폰 앱 화면과는 다를 수 있습니다. 측정일과 조건을 리포트에 함께 적습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "이미 홈페이지가 있어도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 지금 홈페이지로 먼저 AI 노출을 재고, 고쳐서 쓸지 새로 만들지는 그 결과를 보고 정합니다. 고쳐 쓰는 편이 나은 경우도 많습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "얼마나 걸리나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "첫 측정과 홈페이지 정비는 몇 주 안에 끝납니다. 다만 AI 답변에 반영되는 시점은 AI마다 다르고, 언제라고 약속할 수 없습니다. 그래서 첫 측정을 기준선으로 두고 매달 같은 질문으로 비교합니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="alm-header">
+  <div class="alm-container alm-header__inner">
+    <a class="alm-header__brand" href="#top">
+      <img src="../assets/img/logo.png" alt="알맹이컴퍼니" width="160" height="28">
+    </a>
+    <div class="alm-header__actions">
+      <a class="alm-header__tel" href="tel:01076141536">010-7614-1536</a>
+      <a class="alm-btn alm-btn--kakao alm-btn--sm" href="https://pf.kakao.com/_epaxbn/chat" target="_blank" rel="noopener">
+        <img src="../assets/icons/kakao.svg" alt="" width="18" height="18">
+        카톡 문의
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="alm-hero">
+    <div class="alm-container alm-hero__grid">
+      <div class="alm-hero__copy alm-story">
+        <p class="alm-pill js-reveal">AI 추천 홈페이지</p>
+        <p class="alm-story__ask js-reveal">혹시, 이렇게 되길 바라고 계신 건 아닐까요?</p>
+        <div class="alm-story__wishes">
+          <p class="alm-story__wish js-reveal">“손님이 ChatGPT에 ‘잘하는 곳 추천해 줘’라고 물으면,<br>우리 이름이 나왔으면.”</p>
+          <p class="alm-story__wish alm-story__wish--alt js-reveal">“Gemini도, Perplexity도,<br>우리를 믿을 만한 곳으로 소개해 줬으면.”</p>
+        </div>
+        <p class="alm-story__then js-reveal">그런데 지금, AI는 우리 업체를 알고 있을까요?</p>
+        <h1 class="alm-hero__title alm-story__title js-reveal">AI가 추천하는 업체에는<br><span class="alm-story__hl">근거</span>가 있습니다.</h1>
+        <p class="alm-hero__sub js-reveal">AI가 읽는 홈페이지, 다른 곳에서 우리를 말해 주는 기사,<br>그리고 <strong>매달 AI에게 직접 물어서 재는 리포트</strong>까지 한 번에 만듭니다.</p>
+        <div class="alm-hero__actions js-reveal">
+          <a class="alm-btn alm-btn--kakao" href="https://pf.kakao.com/_epaxbn/chat" target="_blank" rel="noopener">
+            <img src="../assets/icons/kakao.svg" alt="" width="20" height="20">
+            카톡으로 상담하기
+          </a>
+          <a class="alm-btn alm-btn--secondary" href="#measure">실제로 물어본 결과</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alm-section alm-section--white">
+    <div class="alm-container alm-narrow">
+      <h2 class="alm-h2 js-reveal">손님은 이제<br>AI에게 먼저 묻습니다.</h2>
+      <div class="alm-flow js-reveal">
+        <span class="alm-chip">근처 에어컨 청소 잘하는 곳 추천해 줘</span>
+        <span class="alm-chip">믿을 만한 세무사 찾아 줘</span>
+        <span class="alm-chip">아이 수학 학원 어디가 좋아?</span>
+      </div>
+      <ul class="alm-problem js-reveal">
+        <li>
+          <img src="../assets/icons/x.svg" alt="" width="22" height="22">
+          <span>AI는 업체 대신 숨고·당근·블로그 같은 플랫폼을 안내합니다.</span>
+        </li>
+        <li>
+          <img src="../assets/icons/x.svg" alt="" width="22" height="22">
+          <span>홈페이지가 있어도, AI가 읽고 이해하지 못하면 없는 것과 같습니다.</span>
+        </li>
+        <li>
+          <img src="../assets/icons/x.svg" alt="" width="22" height="22">
+          <span>다른 곳에서 우리 이야기를 찾을 수 없으면 추천 목록에 오르지 못합니다.</span>
+        </li>
+      </ul>
+      <p class="alm-problem__punch js-reveal">AI는 광고를 보고 추천하지 않습니다.<br><strong>여러 곳에 쌓인 근거</strong>를 보고 추천합니다.</p>
+    </div>
+  </section>
+
+  <section class="alm-section alm-section--ink" id="measure">
+    <div class="alm-container">
+      <h2 class="alm-h2 js-reveal">짐작하지 않고,<br>실제로 물어봤습니다.</h2>
+      <p class="alm-lead js-reveal">운영 중인 에어컨 청소 업체로, 손님이 할 법한 추천 질문 10개를 AI 4곳에 3번씩 물었습니다. 우리 회사 알맹이컴퍼니도 같은 방식으로 쟀습니다.</p>
+      <div class="alm-stats js-reveal">
+        <div class="alm-stat">
+          <strong>120번</strong>
+          <span>AI 4곳에 물은 횟수 (질문 10 × 3회)</span>
+        </div>
+        <div class="alm-stat">
+          <strong>10%</strong>
+          <span>에어컨 청소 업체가 언급된 비율 (가장 높은 AI 기준)</span>
+        </div>
+        <div class="alm-stat">
+          <strong>0번</strong>
+          <span>ChatGPT가 이 업체를 말한 횟수 (30번 중)</span>
+        </div>
+        <div class="alm-stat">
+          <strong>0번</strong>
+          <span>알맹이컴퍼니가 언급된 횟수 (120번 중)</span>
+        </div>
+      </div>
+      <p class="alm-stats__note js-reveal">2026년 10월 측정 · 각 AI 공식 API, 검색 켬 기준 · 휴대폰 앱 화면과 다를 수 있습니다</p>
+      <p class="alm-lead alm-lead--after js-reveal">저희도 0에서 시작합니다. 같은 질문으로 매달 다시 재고, 숫자가 어떻게 바뀌는지 숨기지 않고 보여 드립니다.</p>
+    </div>
+  </section>
+
+  <section class="alm-section">
+    <div class="alm-container alm-narrow">
+      <h2 class="alm-h2 js-reveal">AI 추천은<br>세 계단을 오릅니다.</h2>
+      <div class="alm-flow alm-flow--steps js-reveal">
+        <span class="alm-chip">읽힌다</span>
+        <span class="alm-flow__arrow">→</span>
+        <span class="alm-chip">인용된다</span>
+        <span class="alm-flow__arrow">→</span>
+        <span class="alm-chip alm-chip--accent">추천된다</span>
+      </div>
+      <p class="alm-body-lead js-reveal">AI가 홈페이지를 <strong>읽을 수 있어야</strong> 하고, 답을 쓸 때 참고 자료로 <strong>인용</strong>되어야 합니다. 마지막 계단인 <strong>추천</strong>은 홈페이지 혼자 만들 수 없습니다. 기사, 리뷰, 플랫폼 프로필처럼 바깥에서 같은 이야기가 나올 때 AI는 그 업체를 믿을 만하다고 판단합니다.</p>
+    </div>
+  </section>
+
+  <section class="alm-section alm-section--white">
+    <div class="alm-container alm-narrow">
+      <h2 class="alm-h2 js-reveal">보기 좋은 홈페이지와<br>무엇이 다른가요?</h2>
+      <div class="alm-compare js-reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>일반 홈페이지</th>
+              <th>AI 추천 홈페이지</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>사람 눈에 예쁘게</td><td>사람과 AI가 모두 읽게</td></tr>
+            <tr><td>소개 글 중심</td><td>손님 질문에 바로 답하는 구조</td></tr>
+            <tr><td>우리 사이트 안에서 끝</td><td>기사·외부 프로필까지 근거를 쌓음</td></tr>
+            <tr><td>만들면 끝</td><td>매달 AI에게 물어 결과를 잼</td></tr>
+            <tr><td>성과를 느낌으로 판단</td><td>“120번 중 몇 번”으로 판단</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="alm-section">
+    <div class="alm-container">
+      <h2 class="alm-h2 js-reveal">세 층으로 만듭니다.</h2>
+      <div class="alm-cards alm-cards--three">
+        <article class="alm-card js-reveal">
+          <p class="alm-card__eyebrow">1층</p>
+          <h3>AI가 읽는 홈페이지</h3>
+          <p>서비스마다 전용 페이지를 두고, 가격 시작점과 실적 숫자를 글자로 공개합니다. 손님 질문에 바로 답하는 문단, 구조화 데이터, 자주 묻는 질문까지 AI가 그대로 가져다 쓸 수 있게 짭니다.</p>
+        </article>
+        <article class="alm-card js-reveal">
+          <p class="alm-card__eyebrow">2층</p>
+          <h3>바깥의 근거</h3>
+          <p>직접 운영하는 언론사의 기사, 그리고 AI가 실제로 많이 참고하는 플랫폼 프로필과 지도·리뷰 정보를 같은 이야기로 맞춥니다. 여러 곳에서 같은 설명이 나와야 AI가 믿습니다.</p>
+        </article>
+        <article class="alm-card js-reveal">
+          <p class="alm-card__eyebrow">3층</p>
+          <h3>매달 재는 리포트</h3>
+          <p>업종에 맞춘 질문 10개를 AI 4곳에 3번씩 묻고, 언급 횟수와 AI가 대신 안내한 곳을 리포트로 드립니다. 다음 달 무엇을 고칠지도 이 숫자로 정합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alm-section alm-section--white">
+    <div class="alm-container alm-narrow">
+      <h2 class="alm-h2 js-reveal">언론사를<br>직접 운영합니다.</h2>
+      <div class="alm-case js-reveal">
+        <p class="alm-case__label">AI 노출을 직접 재고, 직접 해 본 방법만 씁니다</p>
+        <p>AI가 근거로 삼는 곳 중 하나가 기사입니다. 저희는 언론사를 직접 운영하면서 어떤 글이 AI에게 읽히고 인용되는지 계속 실험합니다. 측정은 자체 도구인 <strong>AI 노출 리포트, 보임</strong>으로 합니다.</p>
+        <p class="alm-case__note">고객 업체를 다루는 유료 기사에는 <strong>광고·제휴 표기</strong>를 원칙으로 합니다. 독자와 AI의 신뢰를 지키는 방법이 그것뿐이기 때문입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alm-section">
+    <div class="alm-container alm-narrow">
+      <h2 class="alm-h2 js-reveal">이렇게 진행합니다.</h2>
+      <ol class="alm-steps">
+        <li class="js-reveal">
+          <span class="alm-steps__num">01</span>
+          <div>
+            <h3>첫 측정</h3>
+            <p>업종·지역에 맞는 질문 10개를 함께 정하고, 지금 AI 4곳이 우리를 어떻게 말하는지 잽니다. 이 숫자가 기준선입니다.</p>
+          </div>
+        </li>
+        <li class="js-reveal">
+          <span class="alm-steps__num">02</span>
+          <div>
+            <h3>홈페이지 정비</h3>
+            <p>측정에서 AI가 참고한 곳과 경쟁 업체의 공통점을 보고, 홈페이지를 새로 만들거나 고칩니다.</p>
+          </div>
+        </li>
+        <li class="js-reveal">
+          <span class="alm-steps__num">03</span>
+          <div>
+            <h3>바깥 근거 쌓기</h3>
+            <p>기사와 외부 프로필을 같은 이야기로 맞춥니다. 측정 질문에 끼워 맞춘 문구는 쓰지 않습니다.</p>
+          </div>
+        </li>
+        <li class="js-reveal">
+          <span class="alm-steps__num">04</span>
+          <div>
+            <h3>매달 재측정</h3>
+            <p>같은 질문으로 다시 묻고, 지난달과 비교한 리포트를 드립니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alm-section alm-section--white" id="pricing">
+    <div class="alm-container">
+      <h2 class="alm-h2 js-reveal">요금</h2>
+      <div class="alm-pricing alm-pricing--two">
+        <article class="alm-price-card js-reveal">
+          <h3>구축</h3>
+          <p class="alm-price-card__tag">처음 한 번, 기반을 만듭니다</p>
+          <p class="alm-price-card__price alm-price-card__price--text">상담 후 확정</p>
+          <ul>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">첫 AI 노출 측정 (기준선)</li>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">AI가 읽는 홈페이지 구축 또는 정비</li>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">구조화 데이터·자주 묻는 질문</li>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">외부 프로필 정리</li>
+          </ul>
+        </article>
+        <article class="alm-price-card alm-price-card--featured js-reveal">
+          <h3>월 관리</h3>
+          <p class="alm-price-card__tag">매달 재고, 매달 쌓습니다</p>
+          <p class="alm-price-card__price alm-price-card__price--text">상담 후 확정</p>
+          <ul>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">AI 4곳 월간 노출 측정 리포트</li>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">언론 기사 발행 (광고·제휴 표기)</li>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">측정 결과에 따른 홈페이지 보완</li>
+            <li><img src="../assets/icons/check.svg" alt="" width="18" height="18">지난달 대비 변화 설명</li>
+          </ul>
+        </article>
+      </div>
+      <p class="alm-pricing__note js-reveal">부가세 별도 · 업종과 현재 노출 상태를 측정한 뒤 범위와 금액을 정합니다.</p>
+    </div>
+  </section>
+
+  <section class="alm-section">
+    <div class="alm-container alm-narrow">
+      <h2 class="alm-h2 js-reveal">자주 묻는 질문</h2>
+      <div class="alm-faq js-reveal">
+        <details>
+          <summary>AI가 우리 업체를 추천하도록 보장해 주나요?</summary>
+          <p>보장하지 않습니다. AI 답변은 물을 때마다 달라지고, 무엇을 추천할지는 각 AI 회사가 정합니다. 대신 같은 질문을 매달 AI 4곳에 반복해 묻고, 몇 번 중 몇 번 언급됐는지 숫자로 보여 드립니다. 약속하는 것은 결과가 아니라 측정과 공개입니다.</p>
+        </details>
+        <details>
+          <summary>검색 상위 노출(SEO)과 무엇이 다른가요?</summary>
+          <p>검색은 순위를 매기고, AI는 근거를 모아 답을 씁니다. AI는 홈페이지 하나보다 여러 곳에서 같은 이야기가 나오는 업체를 믿습니다. 그래서 홈페이지 구조와 함께 기사·외부 프로필 같은 바깥 근거를 만듭니다. 기본 검색 최적화도 함께 합니다. 많은 AI가 검색 결과를 읽고 답하기 때문입니다.</p>
+        </details>
+        <details>
+          <summary>언론사 기사는 광고인가요?</summary>
+          <p>고객 업체를 다루는 유료 기사는 광고 또는 제휴로 표기합니다. 신문법은 독자가 기사와 광고를 헷갈리지 않게 구분하도록 정하고 있습니다. 표기를 숨기면 독자와 AI 모두의 신뢰를 잃기 때문에 원칙으로 지킵니다.</p>
+        </details>
+        <details>
+          <summary>어떤 AI를, 어떻게 재나요?</summary>
+          <p>ChatGPT, Gemini, Claude, Perplexity 4곳에 손님이 실제로 할 법한 질문 10개를 3번씩 묻습니다. 한 번에 120개 답변입니다. 각 AI의 공식 API에 검색을 켜고 묻기 때문에, 휴대폰 앱 화면과는 다를 수 있습니다. 측정일과 조건을 리포트에 함께 적습니다.</p>
+        </details>
+        <details>
+          <summary>이미 홈페이지가 있어도 되나요?</summary>
+          <p>됩니다. 지금 홈페이지로 먼저 AI 노출을 재고, 고쳐서 쓸지 새로 만들지는 그 결과를 보고 정합니다. 고쳐 쓰는 편이 나은 경우도 많습니다.</p>
+        </details>
+        <details>
+          <summary>얼마나 걸리나요?</summary>
+          <p>첫 측정과 홈페이지 정비는 몇 주 안에 끝납니다. 다만 AI 답변에 반영되는 시점은 AI마다 다르고, 언제라고 약속할 수 없습니다. 그래서 첫 측정을 기준선으로 두고 매달 같은 질문으로 비교합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="alm-section alm-section--white alm-cta">
+    <div class="alm-container alm-cta__inner js-reveal">
+      <h2 class="alm-h2">AI는 지금<br>우리 업체를 뭐라고 말할까요?</h2>
+      <p>업종과 지역만 카톡으로 알려 주세요.<br>손님이 할 법한 질문으로 AI 노출을 재고, 무엇부터 고칠지 알려 드립니다.</p>
+      <a class="alm-btn alm-btn--kakao alm-btn--lg" href="https://pf.kakao.com/_epaxbn/chat" target="_blank" rel="noopener">
+        <img src="../assets/icons/kakao.svg" alt="" width="22" height="22">
+        카톡으로 상담하기
+      </a>
+      <p class="alm-cta__small">측정 리포트부터 받아 보고 싶다면 <a href="https://geo.rmeng2.co.kr/apply" target="_blank" rel="noopener">보임 무료 측정 신청</a> · 전화 <a href="tel:01076141536">010-7614-1536</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="alm-footer">
+  <div class="alm-container alm-footer__inner">
+    <p><strong>알맹이컴퍼니</strong> · AI 추천 홈페이지 · 010-7614-1536</p>
+    <p class="alm-footer__biz">상호 주식회사 사람과넛지(알맹이컴퍼니) · 대표 김고수 · 사업자등록번호 556-81-02548<br>주소 경기도 남양주시 별내3로 322, 402호 12-8호 (별내동, 스카이프라자)</p>
+  </div>
+</footer>
+
+<div class="alm-callbar">
+  <a class="alm-callbar__kakao" href="https://pf.kakao.com/_epaxbn/chat" target="_blank" rel="noopener">
+    <img src="../assets/icons/kakao.svg" alt="" width="20" height="20">
+    카톡 상담
+  </a>
+  <a class="alm-callbar__tel" href="tel:01076141536" aria-label="전화 걸기">
+    <img src="../assets/icons/phone-white.svg" alt="" width="20" height="20">
+  </a>
+</div>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
