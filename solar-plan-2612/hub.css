@@ -96,6 +96,8 @@ h2{font-family:var(--head);font-size:42px;line-height:1.28;font-weight:700;lette
 /* 단계 머리띠: 어느 단계인지 한눈에 */
 .sec.step{padding-top:0}
 .step-band{background:var(--navy);color:#fff;padding:26px 0;margin-bottom:60px;border-top:6px solid var(--sun)}
+/* 노란 인건비 띠 바로 아래에서는 노란 선이 묻히므로 밝은 선으로 끊는다 */
+.save + .sec.step .step-band{border-top-color:var(--bg)}
 .step-band .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
 .step-no{font-family:var(--head);font-size:30px;font-weight:700;color:var(--sun);white-space:nowrap;line-height:1}
 .step-no b{font-size:104px;line-height:.9;letter-spacing:-.04em;margin-right:6px}
