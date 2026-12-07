@@ -93,8 +93,20 @@ h2{font-family:var(--head);font-size:42px;line-height:1.28;font-weight:700;lette
 .notnow>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
 .notnow dt{font-family:var(--head);font-size:23px;font-weight:700;color:var(--ink)}
 
+/* 단계 머리띠: 어느 단계인지 한눈에 */
+.sec.step{padding-top:0}
+.step-band{background:var(--navy);color:#fff;padding:26px 0;margin-bottom:60px;border-top:6px solid var(--sun)}
+.step-band .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
+.step-no{font-family:var(--head);font-size:30px;font-weight:700;color:var(--sun);white-space:nowrap;line-height:1}
+.step-no b{font-size:104px;line-height:.9;letter-spacing:-.04em;margin-right:6px}
+.step-name{font-family:var(--head);font-size:40px;line-height:1.15;font-weight:700;color:#fff}
+.step-name small{display:block;margin-top:6px;font-family:var(--text);font-size:19px;font-weight:400;color:var(--navy-muted)}
+.step-band .step-price b{color:#fff}
+.step-band .step-price span{color:var(--navy-muted)}
+.step-band .pdf-link{color:var(--sun)}
+
 /* 단계 */
-.step-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px}
+.step-head{display:block}
 .step-price{text-align:right}
 .step-price b{display:block;font-family:var(--head);font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .step-price span{font-size:15px;color:var(--muted)}
@@ -187,7 +199,13 @@ thead th{font-family:var(--head);font-weight:700;color:var(--ink);border-bottom:
   .pairs dd{font-size:19px}
   .notnow>div{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0}
   .notnow dt{font-size:20px}
-  .step-head{grid-template-columns:minmax(0,1fr)}
+  .step-band{padding:20px 0;margin-bottom:40px}
+  .step-band .wrap{grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
+  .step-band .step-price{grid-column:1/-1;padding-top:12px;border-top:1px solid rgba(185,198,218,.4)}
+  .step-no{font-size:22px}
+  .step-no b{font-size:72px}
+  .step-name{font-size:30px}
+  .step-name small{font-size:16px}
   .step-price{text-align:left}
   .save{padding:44px 0}
   .save-eq{font-size:27px}
