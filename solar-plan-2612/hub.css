@@ -65,6 +65,9 @@ h2{font-family:var(--head);font-size:42px;line-height:1.28;font-weight:700;lette
 .step-price{text-align:right}
 .step-price b{display:block;font-family:var(--head);font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .step-price span{font-size:15px;color:var(--muted)}
+.kw{margin-top:14px;max-width:34em;font-size:19px;color:var(--ink)}
+.kw b{font-family:var(--head);font-weight:700;background:linear-gradient(transparent 58%,#F5D48A 58%)}
+.bridge b{background:linear-gradient(transparent 58%,#F5D48A 58%)}
 .min{display:inline-block;margin-top:18px;padding:10px 16px;background:var(--sun);color:#3A2500;font-family:var(--head);font-size:19px;font-weight:700;border-radius:6px}
 .step-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start;margin-top:40px}
 .step-body.flip .try{order:-1}

@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>고객 관리 체험 시안 · 원솔라솔루션</title>
+<title>업무 시스템 체험 시안 · 원솔라솔루션</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../demo/demo.css">
-<link rel="stylesheet" href="../demo3/p3.css">
 <link rel="stylesheet" href="p2.css">
 </head>
 <body data-scene="1">
@@ -16,47 +15,46 @@
 <div class="crm">
   <aside class="crm-side">
     <p class="crm-brand">원솔라솔루션<span>업무 시스템</span></p>
+    <div class="p2-user"><span class="p2-avatar" aria-hidden="true">가</span><p><b>담당 가</b><small>관리자 · 접속 중</small></p></div>
+    <p class="crm-sec">한눈에</p>
+    <button type="button" class="crm-menu" data-view="dash">대시보드</button>
     <p class="crm-sec">영업</p>
-    <a class="crm-menu is-on">문의 · 고객</a>
-    <a class="crm-menu">견적</a>
-    <p class="crm-sec">경영</p>
-    <a class="crm-menu">현황판</a>
+    <button type="button" class="crm-menu" data-view="leads">문의 · 고객<i id="badge"></i></button>
+    <button type="button" class="crm-menu" data-view="quotes">견적</button>
+    <button type="button" class="crm-menu" data-view="cal">일정</button>
+    <p class="crm-sec">관리</p>
+    <button type="button" class="crm-menu" data-view="staff">직원 · 권한</button>
+    <p class="crm-sec p2-lock-sec">3단계에서 열립니다</p>
+    <span class="crm-menu p2-lock">견적 자동화</span>
+    <span class="crm-menu p2-lock">현장 진행 · 서류</span>
+    <span class="crm-menu p2-lock">대리점</span>
   </aside>
 
   <div class="crm-main">
     <header class="crm-head">
       <div>
-        <p class="crm-crumb">영업 &rsaquo; 문의 · 고객</p>
-        <h1 class="crm-title">문의 · 고객</h1>
+        <p class="crm-crumb" id="crumb"></p>
+        <h1 class="crm-title" id="title"></h1>
       </div>
-      <p class="p3-sample">고객 이름과 내용은 시안용 예시입니다</p>
+      <div class="p2-tools">
+        <input class="crm-input p2-search" type="search" placeholder="고객, 지역, 담당자 검색" aria-label="검색" id="search">
+        <button type="button" class="crm-btn crm-btn--primary" data-toast="시안에서는 새 문의를 등록하지 않습니다">+ 문의 등록</button>
+      </div>
     </header>
-
-    <div class="crm-card p3-sum">
-      <div class="crm-sum" id="sum"></div>
-    </div>
-
-    <div class="p3-grid">
-      <div class="crm-card">
-        <h2 class="crm-h2">들어온 문의</h2>
-        <ul class="p3-sites" id="list"></ul>
-        <h3 class="crm-h3">담당자별 할 일</h3>
-        <p class="crm-hint">맡은 사람의 화면에 할 일이 뜹니다. 누가 무엇을 맡았는지 모두가 봅니다.</p>
-        <ul class="p3-todo" id="todo"></ul>
-      </div>
-
-      <div class="crm-card" id="detail">
-        <p class="p3-empty">왼쪽에서 문의를 눌러 보세요.</p>
-      </div>
-    </div>
+    <p class="p2-sample">고객 이름과 숫자는 시안용 예시입니다.</p>
+    <div id="view"></div>
   </div>
+</div>
+
+<div class="p2-drawer" id="drawer" hidden>
+  <div class="p2-drawer-in" id="detail" role="dialog" aria-label="문의 상세"></div>
 </div>
 
 <div class="dm-toast" id="toast" role="status" aria-live="polite"></div>
 <div class="dm-guide" id="guide" role="status" aria-live="polite"><b id="guideNo"></b><span id="guideText"></span></div>
 
 <nav class="dm-bar" aria-label="체험 시안">
-  <p class="dm-bar-title">고객 관리 체험 시안<span>저장되거나 발송되지 않습니다</span></p>
+  <p class="dm-bar-title">업무 시스템 체험 시안<span>저장되거나 발송되지 않습니다</span></p>
   <div class="dm-bar-btns">
     <a class="dm-back" id="back" href="../#step2" hidden>제안으로<small>돌아가기</small></a>
     <button type="button" id="reset">처음부터 다시</button>
