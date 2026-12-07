@@ -93,6 +93,17 @@ h2{font-family:var(--head);font-size:42px;line-height:1.28;font-weight:700;lette
 .notnow>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
 .notnow dt{font-family:var(--head);font-size:23px;font-weight:700;color:var(--ink)}
 
+/* 사업의 값: 1단계와 확실히 구분되는 따로 떨어진 구역 */
+.sec.value{background:#FBF3E0;border-top:8px solid var(--ink);border-bottom:8px solid var(--ink)}
+.sec.value .label{display:inline-block;padding:6px 14px;background:var(--ink);color:#fff;border-radius:6px;font-size:16px}
+.sec.value h2{margin-top:16px}
+.sec.value .vs .mid{background:var(--paper)}
+.sec.value .vs td,.sec.value .vs th{border-bottom-color:#E0D3B4}
+.sec.value .bridge{border-top-color:#E0D3B4}
+.what li b{font-weight:700}
+.more-pdf{margin-top:18px;font-size:17px;font-weight:500;color:var(--ink)}
+.more-pdf a{font-weight:700;color:var(--cta-deep)}
+
 /* 단계 머리띠: 어느 단계인지 한눈에 */
 .sec.step{padding-top:0}
 .step-band{background:var(--navy);color:#fff;padding:26px 0;margin-bottom:60px;border-top:6px solid var(--sun)}
