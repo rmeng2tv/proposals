@@ -112,4 +112,15 @@
   var m = /[?&]site=([a-e])/.exec(location.search);
   if (m) { picked = m[1]; did.pick = true; }
   render();
+
+  // 첫 진입 안내: 샘플이라는 점을 먼저 알린다. 시험용 주소(?scene= 등)로 열면 건너뛴다
+  (function () {
+    var intro = document.getElementById('intro');
+    if (!intro) return;
+    function close() { intro.hidden = true; }
+    if (location.search) { close(); return; }
+    document.getElementById('introGo').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.getElementById('introGo').focus();
+  })();
 })();

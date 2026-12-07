@@ -284,4 +284,15 @@
   // 제안 링크 안(/demo/)에서 열렸을 때만 돌아가기 버튼을 보인다
   if (/^https?:$/.test(location.protocol) && /\/demo\/(index\.html)?$/.test(location.pathname)) $('back').hidden = false;
   go(m ? m[1] : '1');
+
+  // 첫 진입 안내: 샘플이라는 점을 먼저 알린다. 시험용 주소(?scene= 등)로 열면 건너뛴다
+  (function () {
+    var intro = document.getElementById('intro');
+    if (!intro) return;
+    function close() { intro.hidden = true; }
+    if (location.search) { close(); return; }
+    document.getElementById('introGo').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.getElementById('introGo').focus();
+  })();
 })();
