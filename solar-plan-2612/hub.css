@@ -50,6 +50,16 @@ h2{font-family:var(--head);font-size:42px;line-height:1.28;font-weight:700;lette
 .now li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:22px 0;border-bottom:1px solid var(--line);font-size:22px;line-height:1.5;color:var(--ink);font-weight:500}
 .now li span{font-family:var(--head);font-size:17px;font-weight:700;color:var(--navy);padding-top:5px}
 
+.pairs{margin-top:40px;border-top:2px solid var(--ink)}
+.pairs-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--head);font-size:16px;font-weight:700;color:var(--muted)}
+.pairs-head span+span{color:var(--navy)}
+.pairs dl>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pairs dt{color:var(--muted);font-size:20px}
+.pairs dd{font-family:var(--head);font-size:22px;line-height:1.5;font-weight:600;color:var(--ink)}
+.notnow{margin-top:40px;border-top:2px solid var(--ink)}
+.notnow>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.notnow dt{font-family:var(--head);font-size:23px;font-weight:700;color:var(--ink)}
+
 /* 단계 */
 .step-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px}
 .step-price{text-align:right}
@@ -128,6 +138,13 @@ thead th{font-family:var(--head);font-weight:700;color:var(--ink);border-bottom:
   h2{font-size:30px}
   .sub{font-size:18px}
   .now li,.promise li{grid-template-columns:44px minmax(0,1fr);font-size:19px}
+  .pairs-head{display:none}
+  .pairs dl>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 0}
+  .pairs dt{font-size:16px}
+  .pairs dt::before{content:"말씀하신 것 · "}
+  .pairs dd{font-size:19px}
+  .notnow>div{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0}
+  .notnow dt{font-size:20px}
   .step-head{grid-template-columns:minmax(0,1fr)}
   .step-price{text-align:left}
   .step-price b{font-size:34px}
