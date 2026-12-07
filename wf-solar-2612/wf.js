@@ -320,7 +320,7 @@ function render(id) {
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll(".gnb .m"), function (m) { m.classList.toggle("on", m.dataset.id === on); });
-  document.title = "홈페이지 구성 시안"; window.scrollTo(0, 0);
+  document.title = "원솔라솔루션(가칭) 홈페이지 구성 시안"; window.scrollTo(0, 0);
 }
 
 var gnb = document.getElementById("gnb");
