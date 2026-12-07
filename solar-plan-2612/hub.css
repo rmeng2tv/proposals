@@ -124,6 +124,11 @@ table{width:100%;border-collapse:collapse;font-size:18px}
 th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 thead th{font-family:var(--head);font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);white-space:nowrap}
 .cmp th:not(:first-child),.cmp td:not(:first-child){text-align:center;width:19%}
+.vs th:first-child,.vs td:first-child{width:24%;color:var(--muted);font-size:17px}
+.vs td{font-size:20px;color:var(--body)}
+.vs .mid{background:#FBF3E0;color:var(--ink);font-family:var(--head);font-weight:700}
+.vs thead .mid{font-size:18px}
+.quote{margin-top:28px;max-width:36em;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:18px;color:var(--ink)}
 .cmp td:first-child{color:var(--ink)}
 .cmp .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--navy);vertical-align:middle}
 .cmp .mid{background:#FBF3E0}
@@ -199,6 +204,9 @@ thead th{font-family:var(--head);font-weight:700;color:var(--ink);border-bottom:
   th,td{padding:12px 6px}
   .cmp th:not(:first-child),.cmp td:not(:first-child){width:21%}
   .cmp thead th{font-size:14.5px}
+  .vs th:first-child,.vs td:first-child{width:26%;font-size:14px}
+  .vs td{font-size:16px}
+  .vs thead th{font-size:14px;white-space:normal}
   .cmp tfoot tr:first-child td{font-size:14.5px}
   .cmp tfoot td{font-size:14px;white-space:nowrap;letter-spacing:-.02em}
   .cmp tfoot td:first-child{white-space:normal}
