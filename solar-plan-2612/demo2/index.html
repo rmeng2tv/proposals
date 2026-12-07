@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>고객 관리 체험 시안 · 원솔라솔루션</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../demo/demo.css">
+<link rel="stylesheet" href="../demo3/p3.css">
+<link rel="stylesheet" href="p2.css">
+</head>
+<body data-scene="1">
+
+<div class="crm">
+  <aside class="crm-side">
+    <p class="crm-brand">원솔라솔루션<span>업무 시스템</span></p>
+    <p class="crm-sec">영업</p>
+    <a class="crm-menu is-on">문의 · 고객</a>
+    <a class="crm-menu">견적</a>
+    <p class="crm-sec">경영</p>
+    <a class="crm-menu">현황판</a>
+  </aside>
+
+  <div class="crm-main">
+    <header class="crm-head">
+      <div>
+        <p class="crm-crumb">영업 &rsaquo; 문의 · 고객</p>
+        <h1 class="crm-title">문의 · 고객</h1>
+      </div>
+      <p class="p3-sample">고객 이름과 내용은 시안용 예시입니다</p>
+    </header>
+
+    <div class="crm-card p3-sum">
+      <div class="crm-sum" id="sum"></div>
+    </div>
+
+    <div class="p3-grid">
+      <div class="crm-card">
+        <h2 class="crm-h2">들어온 문의</h2>
+        <ul class="p3-sites" id="list"></ul>
+        <h3 class="crm-h3">담당자별 할 일</h3>
+        <p class="crm-hint">맡은 사람의 화면에 할 일이 뜹니다. 누가 무엇을 맡았는지 모두가 봅니다.</p>
+        <ul class="p3-todo" id="todo"></ul>
+      </div>
+
+      <div class="crm-card" id="detail">
+        <p class="p3-empty">왼쪽에서 문의를 눌러 보세요.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dm-toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dm-guide" id="guide" role="status" aria-live="polite"><b id="guideNo"></b><span id="guideText"></span></div>
+
+<nav class="dm-bar" aria-label="체험 시안">
+  <p class="dm-bar-title">고객 관리 체험 시안<span>저장되거나 발송되지 않습니다</span></p>
+  <div class="dm-bar-btns">
+    <a class="dm-back" id="back" href="../#step2" hidden>제안으로<small>돌아가기</small></a>
+    <button type="button" id="reset">처음부터 다시</button>
+  </div>
+</nav>
+
+<script src="p2.js"></script>
+</body>
+</html>
