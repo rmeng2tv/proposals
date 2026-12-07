@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>견적 체험 시안 · 원솔라솔루션</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body data-scene="1">
+
+<!-- 장면 1·2: 직원이 보는 화면 -->
+<div class="crm" id="crm">
+  <aside class="crm-side">
+    <p class="crm-brand">원솔라솔루션<span>업무 시스템</span></p>
+    <p class="crm-sec">영업</p>
+    <a class="crm-menu">문의 · 고객</a>
+    <a class="crm-menu is-on">견적</a>
+    <p class="crm-sec">공사</p>
+    <a class="crm-menu">현장 진행</a>
+    <a class="crm-menu">서류함</a>
+    <p class="crm-sec">경영</p>
+    <a class="crm-menu">현황판</a>
+  </aside>
+
+  <div class="crm-main">
+    <header class="crm-head">
+      <div>
+        <p class="crm-crumb">견적 &rsaquo; <span data-bind="siteName"></span></p>
+        <h1 class="crm-title" id="crmTitle">견적 작성</h1>
+      </div>
+      <ol class="crm-steps" id="crmSteps">
+        <li class="is-done">문의 접수</li>
+        <li class="is-done">현장 정보</li>
+        <li data-step="quote">견적 작성</li>
+        <li data-step="send">발송</li>
+        <li>계약</li>
+      </ol>
+    </header>
+
+    <!-- 장면 1 -->
+    <section class="crm-view" id="viewQuote">
+      <div class="crm-grid">
+        <div class="crm-card">
+          <h2 class="crm-h2">현장 정보</h2>
+          <label class="crm-label" for="addr">설치 주소</label>
+          <div class="crm-addr">
+            <input id="addr" class="crm-input" value="대전광역시 대덕구 ○○로 ○○" readonly>
+            <button type="button" class="crm-btn crm-btn--line" id="btnLoad">주소로 불러오기</button>
+          </div>
+          <p class="crm-hint" id="loadHint">주소를 넣고 누르면 공공 자료에서 아래 칸을 채웁니다.</p>
+          <dl class="crm-facts" id="facts"></dl>
+          <h3 class="crm-h3">담당자 확인</h3>
+          <p class="crm-hint">자동으로 받아 올 수 없어 사람이 확인하는 칸입니다.</p>
+          <ul class="crm-checks" id="checks"></ul>
+        </div>
+
+        <div class="crm-card">
+          <h2 class="crm-h2">견적 조건</h2>
+          <div class="crm-form">
+            <div class="crm-field crm-field--wide">
+              <label class="crm-label" for="modules">모듈 매수 <span class="crm-tag">520W 초경량 모듈</span></label>
+              <div class="crm-stepper">
+                <button type="button" id="modMinus" aria-label="10매 줄이기">&minus;</button>
+                <input id="modules" type="number" min="10" max="2000" step="1" value="269" inputmode="numeric">
+                <span class="crm-unit">매</span>
+                <button type="button" id="modPlus" aria-label="10매 늘리기">+</button>
+              </div>
+            </div>
+            <div class="crm-field">
+              <label class="crm-label" for="unitPrice">kW당 단가</label>
+              <select id="unitPrice" class="crm-input">
+                <option value="950000">950,000원</option>
+                <option value="1000000" selected>1,000,000원</option>
+                <option value="1100000">1,100,000원</option>
+                <option value="1200000">1,200,000원</option>
+              </select>
+            </div>
+            <div class="crm-field">
+              <label class="crm-label" for="loanRatio">대출 비율</label>
+              <select id="loanRatio" class="crm-input">
+                <option value="0">대출 없음</option>
+                <option value="0.5">50%</option>
+                <option value="0.7">70%</option>
+                <option value="0.8" selected>80%</option>
+              </select>
+            </div>
+            <div class="crm-field">
+              <label class="crm-label" for="rate">대출 금리</label>
+              <select id="rate" class="crm-input">
+                <option value="0.04">연 4.0%</option>
+                <option value="0.05" selected>연 5.0%</option>
+                <option value="0.06">연 6.0%</option>
+              </select>
+            </div>
+          </div>
+          <p class="crm-hint">숫자를 바꾸면 견적서, 발전량, 수익표가 함께 다시 계산됩니다.</p>
+
+          <div class="crm-sum">
+            <div><p>설비 용량</p><strong data-bind="kw"></strong></div>
+            <div><p>공사금액</p><strong data-bind="supply"></strong></div>
+            <div><p>부가세</p><strong data-bind="vat"></strong></div>
+            <div class="is-total"><p>합계</p><strong data-bind="total"></strong></div>
+          </div>
+          <div class="crm-sum crm-sum--sub">
+            <div><p>1년차 발전량</p><strong data-bind="gen1"></strong></div>
+            <div><p>1년차 매출</p><strong data-bind="revenue1"></strong></div>
+            <div><p>자기자금 회수</p><strong data-bind="payback"></strong></div>
+            <div><p>20년 순이익</p><strong data-bind="net20"></strong></div>
+          </div>
+        </div>
+
+        <div class="crm-card">
+          <h2 class="crm-h2">자동 작성된 묶음</h2>
+          <ul class="crm-docs" id="docs">
+            <li><button type="button" data-tab="quote" class="is-on"><b>견적서</b><span>방금 다시 작성됨</span></button></li>
+            <li><button type="button" data-tab="gen"><b>월별 예상 발전량</b><span>방금 다시 작성됨</span></button></li>
+            <li><button type="button" data-tab="profit"><b>20년 수익표</b><span>방금 다시 작성됨</span></button></li>
+            <li><button type="button" data-tab="layout"><b>모듈 배치도</b><span>도면 1장 등록됨</span></button></li>
+          </ul>
+          <div class="crm-actions">
+            <button type="button" class="crm-btn crm-btn--primary" data-go="2">발송 화면으로</button>
+            <button type="button" class="crm-btn crm-btn--text" id="btnPdf">PDF로 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="crm-card crm-preview">
+        <div class="crm-tabs" id="tabs" role="tablist">
+          <button type="button" data-tab="quote" class="is-on">견적서</button>
+          <button type="button" data-tab="gen">월별 예상 발전량</button>
+          <button type="button" data-tab="profit">20년 수익표</button>
+          <button type="button" data-tab="layout">모듈 배치도</button>
+        </div>
+        <div class="crm-pane" id="pane"></div>
+      </div>
+    </section>
+
+    <!-- 장면 2 -->
+    <section class="crm-view" id="viewSend" hidden>
+      <div class="crm-sendgrid">
+        <div class="crm-card">
+          <h2 class="crm-h2">보내기</h2>
+          <dl class="crm-facts crm-facts--plain">
+            <div><dt>받는 사람</dt><dd><span data-bind="siteName"></span> 대표님</dd></div>
+            <div><dt>보내는 내용</dt><dd>견적서, 월별 예상 발전량, 20년 수익표, 모듈 배치도</dd></div>
+            <div><dt>보내는 방법</dt><dd>메일 + 카카오톡</dd></div>
+          </dl>
+          <div class="crm-actions">
+            <button type="button" class="crm-btn crm-btn--primary" id="btnSend">보내기</button>
+            <button type="button" class="crm-btn crm-btn--line" data-go="1">견적 고치기</button>
+          </div>
+          <h3 class="crm-h3">발송 기록</h3>
+          <ul class="crm-log" id="sendLog"><li class="is-empty">아직 보낸 기록이 없습니다.</li></ul>
+          <div class="crm-actions" id="afterSend" hidden>
+            <button type="button" class="crm-btn crm-btn--line" data-go="3">고객이 받은 화면 보기</button>
+          </div>
+        </div>
+
+        <div class="crm-card">
+          <h2 class="crm-h2">메일 미리보기</h2>
+          <div class="mail">
+            <p class="mail-meta">보낸 사람 <b>원솔라솔루션</b></p>
+            <p class="mail-subject"><span data-bind="siteName"></span> 지붕 태양광 제안서를 보내드립니다</p>
+            <div class="mail-body">
+              <p><span data-bind="siteName"></span> 대표님, 안녕하세요.<br>말씀 나눈 지붕 태양광 건의 제안서를 정리했습니다.</p>
+              <table class="mail-nums" role="presentation">
+                <tr><td>설비 용량<b data-bind="kw"></b></td><td>1년차 예상 매출<b data-bind="revenue1"></b></td><td>자기자금 회수<b data-bind="payback"></b></td></tr>
+              </table>
+              <p>견적 내역, 지붕 배치, 월별 발전량, 20년 수익을 한 화면에서 보실 수 있습니다.</p>
+              <p><button type="button" class="mail-cta" data-go="3">제안서 보기</button></p>
+              <p class="mail-foot">견적 유효기간은 발송일로부터 14일입니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="crm-card">
+          <h2 class="crm-h2">카카오톡 미리보기</h2>
+          <div class="talk">
+            <p class="talk-from">원솔라솔루션</p>
+            <div class="talk-bubble">
+              <p class="talk-head">알림톡 도착</p>
+              <p><b><span data-bind="siteName"></span> 대표님</b>, 요청하신 지붕 태양광 제안서가 준비됐습니다.</p>
+              <p>설비 용량 <span data-bind="kw"></span><br>공사금액 <span data-bind="supply"></span> (부가세 별도)</p>
+              <button type="button" class="talk-btn" data-go="3">제안서 보기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 장면 3: 고객이 받는 제안서 -->
+<div class="pp" id="pp" hidden>
+  <header class="pp-top">
+    <p class="pp-logo">원솔라솔루션</p>
+    <p class="pp-doc">지붕 태양광 제안서 · <span data-bind="siteName"></span> · 2026. 12. 7.</p>
+  </header>
+
+  <section class="pp-hero">
+    <p class="pp-eyebrow"><span data-bind="siteName"></span> 지붕이 20년 동안 하는 일</p>
+    <h1 class="pp-h1">비어 있던 지붕에서<br>20년 순이익 <em data-bind="net20Big"></em></h1>
+    <p class="pp-lead">자기자금 <span data-bind="equity"></span> 기준입니다. 대출 원금과 이자, 운영비를 모두 뺀 금액입니다.</p>
+    <dl class="pp-keys">
+      <div><dt>설비 용량</dt><dd data-bind="kw"></dd></div>
+      <div><dt>1년차 예상 발전량</dt><dd data-bind="gen1"></dd></div>
+      <div><dt>자기자금 회수</dt><dd data-bind="payback"></dd></div>
+    </dl>
+  </section>
+
+  <section class="pp-sec">
+    <p class="pp-no">01</p>
+    <h2 class="pp-h2">지붕에 이렇게 놓입니다</h2>
+    <div class="pp-two">
+      <div id="ppLayout" class="pp-layout"></div>
+      <dl class="pp-spec">
+        <div><dt>모듈</dt><dd>520W 초경량 모듈 <span data-bind="modules"></span></dd></div>
+        <div><dt>모듈 한 장</dt><dd>1,185 × 2,246mm, 7.9kg</dd></div>
+        <div><dt>설치 면적</dt><dd data-bind="roofArea"></dd></div>
+        <div><dt>설치 방식</dt><dd>지붕면 부착. 구조물과 타공이 없습니다</dd></div>
+      </dl>
+    </div>
+    <p class="pp-note">시안용 도식입니다. 실제 제안서에는 현장 도면이 들어갑니다.</p>
+  </section>
+
+  <section class="pp-sec">
+    <p class="pp-no">02</p>
+    <h2 class="pp-h2">달마다 이만큼 만듭니다</h2>
+    <p class="pp-p">1년차 예상 발전량은 <b data-bind="gen1"></b>입니다. 봄과 초여름에 가장 많고 겨울에 적습니다.</p>
+    <div id="ppGen" class="pp-chart"></div>
+    <p class="pp-note">대덕구 수평면 일사량(2010~2015년 평균) 기준. 해마다 0.8%씩 줄어드는 것으로 계산했습니다.</p>
+  </section>
+
+  <section class="pp-sec">
+    <p class="pp-no">03</p>
+    <h2 class="pp-h2">20년 동안 남는 돈</h2>
+    <p class="pp-p">전기 판매 수입에서 대출 원금과 이자, 운영비를 뺀 해마다의 금액입니다. 대출 원금을 갚기 시작하는 6년차부터는 연 수익이 줄어듭니다.</p>
+    <div id="ppProfit" class="pp-chart"></div>
+    <dl class="pp-money">
+      <div><dt>공사금액 (부가세 별도)</dt><dd data-bind="supply"></dd></div>
+      <div><dt>자기자금</dt><dd data-bind="equity"></dd></div>
+      <div><dt>대출</dt><dd data-bind="loan"></dd></div>
+      <div><dt>1년차 매출</dt><dd data-bind="revenue1"></dd></div>
+      <div><dt>자기자금 회수</dt><dd data-bind="payback"></dd></div>
+      <div class="is-strong"><dt>20년 순이익</dt><dd data-bind="net20"></dd></div>
+    </dl>
+  </section>
+
+  <section class="pp-sec">
+    <p class="pp-no">04</p>
+    <h2 class="pp-h2">견적 내역</h2>
+    <div class="pp-two pp-two--even">
+      <div>
+        <h3 class="pp-h3">포함</h3>
+        <ul class="pp-list">
+          <li>초경량 모듈 520W <span data-bind="modules"></span>, 인버터, 한전 송전 접속 분전함</li>
+          <li>모듈 설치, 전기 배선 공사, 자재 운송과 장비</li>
+          <li>전기사업 허가 신고, 설치 도면 작성</li>
+          <li>건축물 구조 검토, 개발행위 신고, 한전 접속 연계 신청</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="pp-h3">별도</h3>
+        <ul class="pp-list pp-list--sub">
+          <li>한전 접속 공사비</li>
+          <li>한전 인입, 수배전반 비용</li>
+          <li>모니터링 유지비, 전기안전관리비</li>
+        </ul>
+      </div>
+    </div>
+    <dl class="pp-total">
+      <div><dt>공사금액</dt><dd data-bind="supply"></dd></div>
+      <div><dt>부가세</dt><dd data-bind="vat"></dd></div>
+      <div class="is-strong"><dt>합계</dt><dd data-bind="total"></dd></div>
+    </dl>
+    <p class="pp-note">결제 조건: 계약금 10%, 기성 70%, 준공 20%. 견적 유효기간은 발송일로부터 14일입니다.</p>
+  </section>
+
+  <section class="pp-sec">
+    <p class="pp-no">05</p>
+    <h2 class="pp-h2">허가부터 발전까지 맡습니다</h2>
+    <p class="pp-p">공사 기간은 5~7개월입니다. 인허가 진행에 따라 달라질 수 있습니다.</p>
+    <ol class="pp-steps">
+      <li class="is-now"><b>부지 · 선로 검토</b><span>지금 단계</span></li>
+      <li><b>발전사업 허가</b></li>
+      <li><b>개발행위 허가</b></li>
+      <li><b>한전 계약</b></li>
+      <li><b>공사계획 신고</b></li>
+      <li><b>시공</b></li>
+      <li><b>사용전 검사</b></li>
+      <li><b>설비 확인 · 사업 개시</b></li>
+    </ol>
+  </section>
+
+  <section class="pp-sec">
+    <p class="pp-no">06</p>
+    <h2 class="pp-h2">맡겨도 되는 이유</h2>
+    <dl class="pp-proof">
+      <div><dt>약 200건</dt><dd>누적 태양광 시공</dd></div>
+      <div><dt>약 4MW</dt><dd>2025년 한 해 시공</dd></div>
+      <div><dt>25년</dt><dd>모듈 출력 보증 (제품 12년)</dd></div>
+    </dl>
+    <ul class="pp-list">
+      <li>KS 인증 모듈 (KS C 8561)</li>
+      <li>경력 20~30년의 시공팀이 직접 시공합니다</li>
+      <li>시공: (주)재경에너지</li>
+    </ul>
+  </section>
+
+  <section class="pp-cta">
+    <h2 class="pp-h2">궁금한 점은 바로 물어보세요</h2>
+    <p class="pp-p">숫자 하나하나를 어떻게 계산했는지 설명드립니다.</p>
+    <div class="pp-btns">
+      <button type="button" class="pp-btn pp-btn--main" data-toast="시안에서는 전화가 걸리지 않습니다">전화로 상담하기</button>
+      <button type="button" class="pp-btn" data-toast="시안에서는 카카오톡이 열리지 않습니다">카카오톡으로 문의</button>
+    </div>
+  </section>
+
+  <footer class="pp-foot">
+    <p><b>계산 기준</b></p>
+    <ul>
+      <li>판매 단가 <span data-bind="price"></span>: 고정가격계약 2024년 하반기 입찰 결과와 지붕 가중치 1.5 기준, 20년 고정으로 계산</li>
+      <li>대출 <span data-bind="loanTerms"></span>, 5년 거치 뒤 15년 원금균등 상환</li>
+      <li>운영비는 해마다 공사금액의 1%. 한전 접속 공사비와 인버터 교체비는 수익 계산에 넣지 않았습니다</li>
+      <li>이 제안서의 숫자는 예시이며 현장 조건과 정책에 따라 달라집니다</li>
+    </ul>
+  </footer>
+</div>
+
+<div class="dm-toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dm-guide" id="guide" role="status" aria-live="polite"><b id="guideNo"></b><span id="guideText"></span></div>
+
+<nav class="dm-bar" aria-label="체험 시안 장면">
+  <p class="dm-bar-title">체험 시안<span>저장되거나 발송되지 않습니다</span></p>
+  <div class="dm-bar-btns">
+    <a class="dm-back" id="back" href="../#step2" hidden>제안으로<small>돌아가기</small></a>
+    <button type="button" data-go="1"><i>1</i>견적 작성<small>직원 화면</small></button>
+    <button type="button" data-go="2"><i>2</i>발송<small>직원 화면</small></button>
+    <button type="button" data-go="3"><i>3</i>제안서<small>고객 화면</small></button>
+  </div>
+</nav>
+
+<script src="calc.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
