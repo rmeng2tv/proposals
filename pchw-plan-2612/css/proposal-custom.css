@@ -236,3 +236,7 @@
 /* 강조 뱃지 (채움) */
 .cx-badge--solid { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 .cx-em { color: var(--accent); }
+
+/* 커버레터: 그로스타임즈 로고 */
+.cx-promise li.cx-gt { grid-template-columns: 40px 1fr 224px; }
+.cx-gt__logo { width: 200px; height: auto; display: block; margin-left: 24px; align-self: center; }
