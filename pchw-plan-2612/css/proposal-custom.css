@@ -214,3 +214,21 @@
 /* 견적 4열 */
 .cx-opt--4 .cp-plans__price { font-size: 40px; }
 .cx-opt--4 td, .cx-opt--4 th { font-size: 14px; }
+
+/* 콘텐츠 강화 전략: 점 지도 + 전략표 */
+.cx-strat { display: grid; grid-template-columns: 1.55fr 1fr; gap: 32px; margin-top: 14px; }
+.cx-dotmap th, .cx-dotmap td { padding-top: 6px; padding-bottom: 6px; font-size: 13.5px; }
+.cx-dotmap thead th { font-size: 13px; }
+.cx-dotmap tbody th { font-weight: 500; }
+.cx-dots { display: inline-flex; gap: 4px; }
+.cx-dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #c9c9c9; display: inline-block; }
+.cx-dots i.on { background: var(--accent); border-color: var(--accent); }
+.cx-n9 { font-weight: 700; white-space: nowrap; }
+.cx-n9 small { font-weight: 400; color: var(--body); }
+.cx-dotmap tr.is-weak .cx-n9 { color: #b4412f; }
+.cx-stratplan > div { border-top: 1.5px solid var(--ink); padding: 10px 0 12px; }
+.cx-stratplan p { margin: 0; font-size: 14px; line-height: 1.6; }
+.cx-stratplan .cx-stratplan__k { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.cx-stratplan__k small { font-size: 12.5px; font-weight: 400; color: var(--body); margin-left: 8px; }
+.cx-dotmap tbody th { white-space: nowrap; }
+.cx-hp__title { margin-top: 22px; border-bottom: 0; padding-bottom: 0; }
