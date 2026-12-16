@@ -194,3 +194,8 @@
 .cx-table--xdense thead th { padding-top: 8px; padding-bottom: 10px; }
 .cx-table--xdense .cp-table__title { font-size: 26px; }
 .cx-table--xdense th, .cx-table--xdense td { padding-top: 6px; padding-bottom: 6px; }
+.cx-why { margin-top: 18px; }
+.cx-why th:first-child { width: 190px; }
+.cx-why td { font-size: 14.5px; line-height: 1.55; vertical-align: top; }
+.cx-why tbody th { vertical-align: top; }
+.cx-core .cx-kv dd, .cx-plain .cx-kv dd { font-size: 15.5px; }
