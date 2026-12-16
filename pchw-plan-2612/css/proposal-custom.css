@@ -204,3 +204,13 @@
 .cx-badge { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 3px; padding: 2px 8px; }
 .cx-why-now .cx-list > li { padding: 12px 0; font-size: 15px; }
 .cx-closing { margin-top: 22px; font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.55; letter-spacing: -0.02em; border-top: 1.5px solid var(--ink); padding-top: 16px; }
+
+/* 커버레터 */
+.cx-letter p { font-size: 17px; line-height: 1.75; margin: 0 0 12px; max-width: 900px; }
+.cx-letter .cx-letter__to { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 18px; }
+.cx-letter .cx-promise { margin: 6px 0 16px; max-width: 900px; }
+.cx-letter .cx-letter__sign { font-weight: 600; text-align: right; margin-top: 18px; }
+
+/* 견적 4열 */
+.cx-opt--4 .cp-plans__price { font-size: 40px; }
+.cx-opt--4 td, .cx-opt--4 th { font-size: 14px; }
