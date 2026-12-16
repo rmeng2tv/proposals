@@ -176,3 +176,21 @@
 .cx-kv > div { display: grid; grid-template-columns: 170px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.6; }
 .cx-kv dt { font-weight: 600; color: var(--ink); }
 .cx-kv dd strong { font-size: 19px; }
+
+/* ---------- 운영 방식 예시 (원소스 멀티유즈) ---------- */
+.cx-table--xdense th, .cx-table--xdense td { padding-top: 7px; padding-bottom: 7px; font-size: 14px; }
+.cx-table--xdense thead th { padding-bottom: 12px; }
+.cx-osmu { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-top: 18px; }
+.cx-osmu__src { border-top: 1.5px solid var(--ink); padding-top: 14px; }
+.cx-osmu__src h3 { font-size: 21px; margin: 6px 0 10px; line-height: 1.4; }
+.cx-osmu__src p { font-size: 14.5px; line-height: 1.6; }
+.cx-osmu__src p + p { margin-top: 8px; }
+.cx-osmu .cp-table td, .cx-osmu .cp-table th { font-size: 14px; padding-top: 8px; padding-bottom: 8px; }
+.cx-osmu .cp-table th:first-child { width: 170px; }
+.cx-month { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 18px; }
+.cx-month > div { border-top: 1.5px solid var(--ink); padding-top: 10px; font-size: 14px; line-height: 1.5; }
+.cx-month strong { display: block; font-size: 15px; }
+.cx-table--xdense .cp-plans__price { font-size: 36px; }
+.cx-table--xdense thead th { padding-top: 8px; padding-bottom: 10px; }
+.cx-table--xdense .cp-table__title { font-size: 26px; }
+.cx-table--xdense th, .cx-table--xdense td { padding-top: 6px; padding-bottom: 6px; }
