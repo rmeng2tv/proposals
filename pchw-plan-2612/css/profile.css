@@ -1,0 +1,263 @@
+/* 알맹이컴퍼니 회사소개서. 토큰 정본: ~/dev/rmeng2-site/DESIGN.md (v2)
+   판형: A4 가로 297×210mm = 1123×794px(96dpi). 화면과 PDF가 이 CSS 1벌을 같이 쓴다.
+   소개서 예외: 먹색 면을 표지와 진행 과정 쪽 두 곳에 쓴다 (2026-11-17 시안 선택). */
+
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("../fonts/PretendardVariable-kr.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  --ink: #1A1D21;
+  --body: #44474D;
+  --muted: #767A82;
+  --bg: #FFFFFF;
+  --bg-alt: #F7F7F8;
+  --line: #E3E4E6;
+  --accent: #0F7B6C;
+  --accent-on-dark: #5FCFBB;
+  --line-on-dark: #34383E;
+  --body-on-dark: #C9CCD1;
+
+  --page-w: 1123px;
+  --page-h: 794px;
+  --pad-x: 64px;
+  --pad-y: 52px;
+  --gap: 56px;
+}
+
+@page { size: 297mm 210mm; margin: 0; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body);
+  word-break: keep-all;
+  background: #E9E9EB;
+}
+
+h1, h2, h3 { color: var(--ink); font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- 쪽 ---------- */
+.cp-page {
+  width: var(--page-w);
+  height: var(--page-h);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  margin: 24px auto;
+  padding: var(--pad-y) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  break-inside: avoid;
+}
+.cp-page--ink { background: var(--ink); color: var(--body-on-dark); }
+.cp-page--ink h1, .cp-page--ink h2, .cp-page--ink h3 { color: #fff; }
+.cp-page--ink .cp-eyebrow { color: var(--accent-on-dark); }
+
+@media print {
+  body { background: none; }
+  .cp-page { margin: 0; }
+}
+
+/* ---------- 공통 조각 ---------- */
+.cp-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--accent); }
+.cp-lead { font-size: 18px; line-height: 1.6; }
+.cp-h2 { font-size: 44px; }
+.cp-no { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--muted); }
+.cp-page--ink .cp-no { color: var(--accent-on-dark); }
+
+.cp-brand { display: flex; align-items: center; gap: 10px; }
+.cp-brand__symbol { width: 30px; }
+/* 글자 로고 SVG는 정사각 여백이 있어 배경으로 깔고 글자 부분만 보이게 자른다 */
+.cp-brand__text {
+  width: 118px; height: 24px;
+  background: url("../img/logo-text-full-white.svg") center / 134px auto no-repeat;
+}
+
+/* 머리글 */
+.cp-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.cp-page--ink .cp-head { border-bottom-color: var(--line-on-dark); }
+.cp-head__label { display: flex; gap: 14px; align-items: baseline; }
+.cp-head__symbol { width: 26px; }
+
+.cp-body { flex: 1; min-height: 0; padding-top: 44px; display: flex; flex-direction: column; }
+.cp-split { display: grid; grid-template-columns: 380px 1fr; gap: var(--gap); align-items: start; }
+.cp-split--even { grid-template-columns: 1fr 1fr; }
+.cp-intro .cp-h2 { margin-bottom: 22px; }
+.cp-intro p { font-size: 17.5px; }
+.cp-intro p + p { margin-top: 12px; }
+
+/* 번호·라벨이 붙은 줄 목록 */
+.cp-rows > li { display: grid; grid-template-columns: 44px 1fr; padding: 34px 0; border-top: 1px solid var(--line); }
+.cp-rows > li:first-child { border-top: 1.5px solid var(--ink); }
+.cp-rows h3 { font-size: 25px; margin-bottom: 10px; }
+.cp-rows p { font-size: 17.5px; }
+.cp-rows .cp-no { padding-top: 8px; }
+.cp-rows--label > li { grid-template-columns: 96px 1fr; }
+.cp-rows--label .cp-eyebrow { padding-top: 8px; }
+.cp-rows--tight > li { padding: 20px 0; }
+.cp-rows--tight h3 { font-size: 19px; margin-bottom: 4px; }
+.cp-rows--tight p { font-size: 15px; }
+
+/* 쪽 아래 한 줄 띠 */
+.cp-strip { border-top: 1px solid var(--line); padding-top: 16px; display: grid; grid-template-columns: 150px 1fr; align-items: baseline; }
+.cp-strip ul { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.cp-strip li { font-size: 14px; color: var(--ink); font-weight: 500; padding: 0 16px; border-left: 1px solid var(--line); }
+.cp-strip li:first-child { padding-left: 0; border-left: 0; }
+.cp-strip p { font-size: 14px; }
+
+/* 위에 먹색 선이 있는 열 묶음 */
+.cp-cols { display: grid; gap: 32px; }
+.cp-cols--2 { grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.cp-cols--4 { grid-template-columns: repeat(4, 1fr); }
+.cp-cols > * { border-top: 1.5px solid var(--ink); padding-top: 18px; }
+.cp-page--ink .cp-cols > * { border-top-color: #fff; }
+
+/* ---------- 1 표지 ---------- */
+.cp-cover__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cp-cover__meta { text-align: right; font-size: 13px; line-height: 1.5; }
+.cp-cover__meta strong { display: block; color: #fff; }
+.cp-cover__main { margin: auto 0; }
+.cp-cover__main h1 { font-size: 92px; letter-spacing: -0.04em; line-height: 1.14; margin-top: 18px; }
+.cp-cover__foot {
+  display: grid; grid-template-columns: 1fr 300px; gap: var(--gap); align-items: end;
+  border-top: 1px solid var(--line-on-dark); padding-top: 22px;
+}
+.cp-cover__foot .cp-lead { font-size: 17px; max-width: 560px; }
+.cp-cover__foot p:last-child { text-align: right; font-size: 13px; color: #fff; font-weight: 500; }
+
+/* ---------- 2 문제 ---------- */
+.cp-statement h2 { font-size: 68px; letter-spacing: -0.04em; line-height: 1.16; }
+.cp-statement .cp-cols { margin-top: auto; }
+.cp-statement .cp-cols p { font-size: 17px; line-height: 1.7; }
+
+/* ---------- 5~6 사례 (캡처 있음) ---------- */
+.cp-case { display: grid; grid-template-columns: 540px 1fr; gap: var(--gap); align-items: start; }
+.cp-case__shot img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+.cp-case__shot figcaption { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.cp-case__meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.cp-case .cp-h2 { font-size: 36px; margin-bottom: 24px; }
+.cp-case__quote { margin-top: 36px; font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.45; letter-spacing: -0.02em; }
+.cp-blocks > div { padding: 18px 0; font-size: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 80px 1fr; }
+.cp-blocks > div:first-child { border-top: 1.5px solid var(--ink); }
+.cp-blocks h3 { font-size: 14px; padding-top: 2px; }
+.cp-blocks li + li { margin-top: 6px; }
+
+/* ---------- 7 사례 (글만) ---------- */
+.cp-brief .cp-case__meta { margin-bottom: 8px; }
+.cp-brief > h3 { font-size: 36px; margin-bottom: 24px; }
+.cp-brief > p { font-size: 17.5px; }
+.cp-brief .cp-blocks > div { font-size: 16.5px; padding: 22px 0; }
+
+/* ---------- 8 숫자·함께 일한 곳 ---------- */
+.cp-stats dt { font-size: 60px; font-weight: 600; color: var(--ink); letter-spacing: -0.04em; line-height: 1.1; }
+.cp-stats dd { font-size: 14px; margin-top: 10px; line-height: 1.6; }
+.cp-stats dd strong { display: block; margin-bottom: 4px; }
+.cp-clients { margin-top: auto; }
+.cp-clients ul { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; border-top: 1px solid var(--line); }
+.cp-clients li { font-size: 21px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cp-clients li span { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--body); margin-top: 2px; }
+.cp-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+/* ---------- 9 견적·자주 묻는 것 ---------- */
+.cp-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.cp-faq > div { padding: 22px 0; border-top: 1px solid var(--line); }
+.cp-faq > div:nth-child(-n+2) { border-top: 1.5px solid var(--ink); }
+.cp-faq h3 { font-size: 18px; margin-bottom: 6px; }
+.cp-faq p { font-size: 15px; line-height: 1.6; }
+
+/* ---------- 10 진행 과정 ---------- */
+.cp-process .cp-h2 { font-size: 52px; letter-spacing: -0.04em; }
+.cp-process .cp-cols { margin-top: auto; }
+.cp-process h3 { font-size: 26px; margin: 12px 0 10px; }
+.cp-process p { font-size: 15px; }
+
+/* ---------- 11 원칙·만드는 사람 ---------- */
+.cp-rules li { display: grid; grid-template-columns: 44px 1fr; padding: 34px 0; border-top: 1px solid var(--line); font-size: 25px; font-weight: 600; color: var(--ink); line-height: 1.45; letter-spacing: -0.02em; }
+.cp-rules li:first-child { border-top: 1.5px solid var(--ink); }
+.cp-rules .cp-no { padding-top: 11px; font-weight: 400; }
+.cp-sub { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
+.cp-person { border-top: 1.5px solid var(--ink); padding-top: 22px; }
+.cp-person h3 { font-size: 32px; margin: 12px 0 18px; }
+.cp-person p { font-size: 18px; }
+.cp-person p + p { margin-top: 12px; }
+
+/* ---------- 12 문의 ---------- */
+.cp-contact h2 { font-size: 68px; letter-spacing: -0.04em; line-height: 1.16; }
+.cp-contact .cp-lead { margin-top: 22px; }
+.cp-contact .cp-cols { margin-top: auto; }
+.cp-contact .cp-cols a { display: block; font-size: 26px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; margin-top: 6px; }
+.cp-biz { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+.cp-biz strong { font-weight: 500; }
+
+/* ---------- 2026-11-18 검토의견 반영 ---------- */
+.cp-statement__lead { font-size: 20px; line-height: 1.65; max-width: 780px; margin-top: 28px; }
+.cp-flow h3 { font-size: 26px; margin: 10px 0 8px; }
+.cp-statement .cp-flow p { font-size: 15.5px; line-height: 1.65; }
+
+.cp-check { margin-top: 30px; }
+.cp-check ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; border-top: 1.5px solid var(--ink); }
+.cp-check li { font-size: 15px; color: var(--ink); padding: 11px 0; border-bottom: 1px solid var(--line); }
+
+.cp-page--ink .cp-strip { border-top-color: var(--line-on-dark); }
+.cp-page--ink .cp-strip li { color: #fff; border-left-color: var(--line-on-dark); }
+
+.cp-btn { align-self: flex-start; margin-top: 28px; padding: 14px 30px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; border-radius: 4px; }.cp-rows--six > li { padding: 14px 0; }
+
+.cp-process .cp-cols { margin-bottom: 30px; }
+.cp-tag { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+.cp-page--ink .cp-tag { color: var(--accent-on-dark); }
+.cp-process h3 { margin-bottom: 6px; }
+.cp-process .cp-tag { font-size: 13.5px; }
+.cp-case__shot .cp-case__quote { margin-top: 32px; }
+
+/* ---------- 제안서 (proposal/) 2026-12-03 ---------- */
+.cp-cols--3 { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.cp-body--tight { padding-top: 28px; }
+.cp-stats--push { margin-top: auto; margin-bottom: 24px; }
+.cp-stats--push dd { font-size: 15px; }
+
+/* 표: 요금제와 비교. 고른 열은 연한 바탕으로만 구분한다 (색띠 없음) */
+.cp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cp-table col:first-child, .cp-table th:first-child { width: 250px; }
+.cp-table th, .cp-table td { text-align: left; vertical-align: middle; padding: 15px 20px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.cp-table th:first-child { padding-left: 0; }
+.cp-table tbody th { font-weight: 600; color: var(--ink); }
+.cp-table thead th { vertical-align: bottom; padding-bottom: 22px; border-bottom: 1.5px solid var(--ink); font-weight: 600; color: var(--ink); font-size: 20px; }
+.cp-table__title { display: block; font-size: 30px; line-height: 1.25; letter-spacing: -0.03em; }
+.cp-table .is-pick { background: var(--bg-alt); color: var(--ink); font-weight: 500; }
+.cp-table thead .is-pick { font-weight: 600; }
+.cp-table .is-none { color: var(--muted); }
+.cp-plans__name { display: block; font-size: 15px; color: var(--accent); }
+.cp-plans__price { display: block; font-size: 52px; letter-spacing: -0.04em; line-height: 1.15; }
+.cp-plans__price small { font-size: 15px; font-weight: 500; letter-spacing: 0; margin-left: 6px; color: var(--body); }
+.cp-plans__for { display: block; font-size: 14px; font-weight: 400; color: var(--body); margin-top: 6px; }
+.cp-compare tbody td, .cp-compare tbody th { padding-top: 22px; padding-bottom: 22px; }
+
+/* 약속 쪽 */
+.cp-promise h2 { font-size: 58px; letter-spacing: -0.04em; line-height: 1.2; }
+.cp-promise__rules { margin-top: auto; }
+.cp-promise__rules ol { margin-top: 12px; border-top: 1px solid #fff; }
+.cp-promise__rules li { display: grid; grid-template-columns: 44px 1fr; padding: 13px 0; border-bottom: 1px solid var(--line-on-dark); font-size: 19px; font-weight: 500; color: #fff; }
+.cp-promise__rules .cp-no { padding-top: 5px; }
+
+/* 진행 순서와 문의 */
+.cp-flow--steps h3 { margin-bottom: 4px; }
+.cp-flow--steps p { font-size: 15px; }
+.cp-contact .cp-contact__ways { margin-top: auto; }

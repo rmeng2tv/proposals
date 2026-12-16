@@ -1,0 +1,70 @@
+/* 맞춤 제안서(proposal/custom/) 전용 조각. profile.css 뒤에 붙인다.
+   2026-12-16 평창한우마을 제안서에서 시작. 상자를 쌓지 않고 선과 간격으로만 나눈다. */
+
+/* 표지: 제목이 길어 표준 92px 대신 줄인다 */
+.cx-cover h1 { font-size: 66px; line-height: 1.18; }
+.cx-cover .cp-cover__main { margin: 40px 0 auto; }
+.cx-to { font-size: 15px; color: #fff; font-weight: 500; margin-top: 26px; }
+
+/* 표지 아래 결재용 요약 4칸 */
+.cx-summary { border-top: 1px solid var(--line-on-dark); padding-top: 20px; }
+.cx-summary__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.cx-summary__head span:last-child { font-size: 12.5px; color: var(--body-on-dark); }
+.cx-summary dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.cx-summary dl > div { border-top: 1.5px solid #fff; padding-top: 14px; }
+.cx-summary dt { font-size: 13px; font-weight: 600; color: var(--accent-on-dark); }
+.cx-summary dd { font-size: 15px; line-height: 1.55; color: #fff; margin-top: 6px; }
+.cx-summary dd strong { color: #fff; font-size: 22px; display: block; letter-spacing: -0.02em; margin-bottom: 2px; }
+
+/* 2쪽: 말씀하신 것 / 저희가 본 것 */
+.cx-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: 26px; }
+.cx-two__title { font-size: 14px; font-weight: 600; color: var(--ink); padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
+.cx-list > li { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; line-height: 1.55; }
+.cx-list > li strong { display: block; font-size: 18px; margin-bottom: 2px; }
+.cx-nums > li { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cx-nums b { font-size: 34px; font-weight: 600; color: var(--ink); letter-spacing: -0.03em; }
+.cx-nums small { font-size: 15px; font-weight: 500; margin-left: 2px; }
+.cx-nums p { font-size: 15.5px; line-height: 1.55; }
+.cx-nums p strong { display: block; }
+
+/* 요금표·달력: 줄이 많아 표준 여백을 줄인다 */
+.cx-table--dense th, .cx-table--dense td { padding-top: 10px; padding-bottom: 10px; font-size: 15px; }
+.cx-table--dense thead th { padding-bottom: 16px; }
+.cx-table--dense .cp-plans__price { font-size: 44px; }
+.cx-cal td { vertical-align: top; font-size: 14.5px; line-height: 1.55; }
+.cx-cal tbody th { vertical-align: top; }
+.cx-cal thead th small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+
+/* 5쪽: 지금 구조 / 본보기 */
+.cx-h2 { font-size: 40px; letter-spacing: -0.035em; line-height: 1.22; }
+.cx-lead { font-size: 17px; line-height: 1.65; max-width: 900px; margin-top: 16px; }
+.cx-quote { font-size: 21px; font-weight: 600; color: var(--ink); line-height: 1.5; letter-spacing: -0.02em; padding: 14px 0 12px; }
+.cx-src { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+/* 6쪽: 새 홈페이지 메뉴 */
+.cx-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; border-top: 1.5px solid var(--ink); }
+.cx-menu li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink); font-weight: 500; }
+.cx-menu li span { display: block; font-size: 13px; font-weight: 400; color: var(--body); }
+.cx-small { font-size: 14px; line-height: 1.6; }
+.cx-ask { color: var(--muted); }
+
+/* 7쪽: 구축비 두 가지 */
+.cx-opt thead th { font-size: 18px; }
+.cx-opt .cp-plans__price { font-size: 40px; }
+.cx-opt td, .cx-opt tbody th { padding-top: 13px; padding-bottom: 13px; }
+
+/* 8쪽: 약속과 확인 부탁 */
+.cx-promise li { display: grid; grid-template-columns: 40px 1fr; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.55; }
+.cx-promise li:first-child { border-top: 1.5px solid var(--ink); }
+.cx-promise strong { display: block; font-size: 18px; }
+.cx-promise .cp-no { padding-top: 4px; }
+.cx-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: auto; }
+.cx-ways > div { border-top: 1.5px solid var(--ink); padding-top: 12px; }
+.cx-ways a { display: block; font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; margin-top: 4px; }
+.cx-ways + .cp-biz { margin-top: 22px; }
+
+/* 2쪽짜리 칸 안의 작은 표 */
+.cx-two .cp-table thead th { font-size: 15px; padding-bottom: 10px; }
+.cx-two .cp-table th:first-child { width: 150px; }
+.cx-after-table { margin-top: 14px; }
+.cx-two--top { margin-top: 0; }
