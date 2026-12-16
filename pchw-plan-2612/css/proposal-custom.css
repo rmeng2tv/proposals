@@ -123,3 +123,35 @@
 .cx-notes .cx-n { align-self: start; justify-self: start; margin-top: 3px; }
 .cx-take .cx-n { justify-self: start; }
 .cx-map__box .cx-n { display: inline-block; color: #fff; font-size: 10px; }
+
+/* ---------- 2026-12-16 오후 개편: 표지 분리, 핵심 한 장, 성심당 캡처, 예약 동선 ---------- */
+.cx-cover--clean .cp-cover__main { margin: auto 0; }
+.cx-cover--clean h1 { font-size: 72px; }
+.cx-cover__foot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line-on-dark); padding-top: 20px; font-size: 13.5px; color: #fff; }
+
+.cx-core h2 { font-size: 60px; letter-spacing: -0.04em; line-height: 1.15; }
+.cx-core .cx-lead { font-size: 19px; max-width: 880px; margin-top: 20px; }
+.cx-core .cx-summary { margin-top: auto; border-top: 0; padding-top: 0; }
+.cx-core .cx-summary dl > div { border-top-color: var(--ink); }
+.cx-core .cx-summary dt { color: var(--accent); }
+.cx-core .cx-summary dd { color: var(--body); }
+.cx-core .cx-summary dd strong { color: var(--ink); }
+
+.cx-tag { display: inline-block; font-size: 10px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+.cx-map--7 { grid-template-columns: repeat(7, 1fr); }
+
+.cx-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 18px; }
+.cx-shots figure { display: flex; flex-direction: column; }
+.cx-shots .cx-ref__shot { height: 300px; }
+.cx-shots figcaption { margin-top: 12px; font-size: 14px; line-height: 1.55; }
+.cx-shots figcaption strong { display: block; font-size: 17px; margin-bottom: 2px; }
+
+.cx-flow { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: stretch; margin-top: 18px; }
+.cx-flow__col { border-top: 1.5px solid var(--ink); padding-top: 12px; }
+.cx-flow__col h3 { font-size: 18px; margin-bottom: 8px; }
+.cx-flow__col li { font-size: 14.5px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.cx-flow__arrow { align-self: center; text-align: center; font-size: 22px; color: var(--muted); }
+.cx-appx { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--muted); }
+.cx-cover--clean h1 { font-size: 64px; }
+.cx-map__box .cx-tag { display: inline-block; color: var(--accent); font-size: 10px; font-weight: 600; }
+.cx-appx { font-family: inherit; font-weight: 600; letter-spacing: 0; }
