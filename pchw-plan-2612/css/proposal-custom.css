@@ -155,3 +155,24 @@
 .cx-cover--clean h1 { font-size: 64px; }
 .cx-map__box .cx-tag { display: inline-block; color: var(--accent); font-size: 10px; font-weight: 600; }
 .cx-appx { font-family: inherit; font-weight: 600; letter-spacing: 0; }
+
+/* ---------- 2026-12-16 저녁: 회사 대 회사 톤, 섹션 표지, 머리글 키움 ---------- */
+.cp-head .cp-no { font-size: 16px; font-weight: 600; color: var(--accent); font-family: inherit; }
+.cp-head .cp-eyebrow { font-size: 16px; color: var(--ink); }
+.cp-head .cx-appx { font-size: 16px; color: var(--accent); }
+.cp-page--ink .cp-head .cp-eyebrow { color: #fff; }
+
+.cx-cover--formal h1 { font-size: 50px; line-height: 1.3; letter-spacing: -0.03em; }
+.cx-cover--formal .cx-to { font-size: 18px; margin-top: 30px; }
+
+.cx-divider { justify-content: center; }
+.cx-divider__no { font-size: 20px; font-weight: 600; color: var(--accent-on-dark); }
+.cx-divider h2 { font-size: 64px; letter-spacing: -0.04em; margin-top: 10px; }
+.cx-divider ul { margin-top: 36px; border-top: 1px solid var(--line-on-dark); max-width: 640px; }
+.cx-divider li { font-size: 18px; color: #fff; padding: 12px 0; border-bottom: 1px solid var(--line-on-dark); }
+
+.cx-plain h2 { font-size: 40px; letter-spacing: -0.03em; }
+.cx-kv { margin-top: 24px; border-top: 1.5px solid var(--ink); }
+.cx-kv > div { display: grid; grid-template-columns: 170px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.6; }
+.cx-kv dt { font-weight: 600; color: var(--ink); }
+.cx-kv dd strong { font-size: 19px; }
