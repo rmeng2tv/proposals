@@ -5,10 +5,10 @@
   var SITE = {
     brand: '원솔라솔루션',
     brandEn: 'ONE SOLAR SOLUTION',
-    phone: '000-0000-0000',
-    bizNo: '000-00-00000',
+    phone: '042-622-6893',
+    bizNo: '',
     ceo: '대표자',
-    addr: '대전광역시 (샘플 주소)',
+    addr: '대전광역시 동구 백룡로22번길 41',
     quoteNo: 'OS-2612-001',
     issued: '2026년 12월 17일',
     validDays: 14,
