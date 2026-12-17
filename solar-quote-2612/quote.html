@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>견적서 · 원솔라솔루션 (샘플)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="sample.css">
+</head>
+<body data-page="quote" class="paper-bg">
+
+<div class="doc-bar">
+<a class="doc-back" href="index.html">← 샘플 처음으로</a>
+<button type="button" class="btn small" id="btnPrint">PDF로 저장</button>
+</div>
+
+<article class="a4">
+<header class="q-head">
+<div>
+<p class="q-brand"><b data-v="brand"></b><span data-v="brandEn"></span></p>
+<h1>견 적 서</h1>
+</div>
+<dl class="q-meta">
+<div><dt>견적번호</dt><dd data-v="quoteNo"></dd></div>
+<div><dt>견적일</dt><dd data-v="issued"></dd></div>
+<div><dt>유효기간</dt><dd>견적일로부터 <span data-v="validDays"></span></dd></div>
+</dl>
+</header>
+
+<div class="q-parties">
+<dl>
+<div><dt>받는 곳</dt><dd><b data-v="customer"></b></dd></div>
+<div><dt>현장</dt><dd data-v="siteAddr"></dd></div>
+<div><dt>설치</dt><dd><span data-v="roof"></span> · <span data-v="kw"></span></dd></div>
+</dl>
+<dl>
+<div><dt>공급자</dt><dd><b data-v="brand"></b></dd></div>
+<div><dt>사업자번호</dt><dd data-v="bizNo"></dd></div>
+<div><dt>주소 · 전화</dt><dd><span data-v="addr"></span> · <span data-v="phone"></span></dd></div>
+</dl>
+</div>
+
+<div class="q-amount">
+<p>공사금액 <small>부가세 별도</small></p>
+<p class="big" data-v="supply"></p>
+<p class="kor" data-v="hangul"></p>
+</div>
+
+<p class="q-swipe">표는 옆으로 밀어서 보실 수 있습니다</p>
+<div class="tbl-scroll q-scroll"><table class="q-tbl">
+<thead><tr><th>No</th><th>품목 · 규격</th><th>수량</th><th>단위</th><th>단가</th><th>금액</th></tr></thead>
+<tbody id="qRows"></tbody>
+<tfoot>
+<tr><td colspan="5">공급가액</td><td class="n" data-v="supply"></td></tr>
+<tr><td colspan="5">부가세 (10%)</td><td class="n" data-v="vat"></td></tr>
+<tr class="sum"><td colspan="5">합계</td><td class="n" data-v="total"></td></tr>
+</tfoot>
+</table></div>
+
+<ul class="q-notes">
+<li>모듈은 KS 인증 초경량 모듈(<span data-v="model"></span>)이며 1㎡당 <span data-v="kgPerM2"></span>입니다. 지붕 보강과 구조물 없이 접착 시공합니다.</li>
+<li>한전 접속공사비, 기술검토비 등 한전에 직접 내시는 비용은 견적에서 빠집니다. 청구되면 금액과 기한을 바로 알려 드립니다.</li>
+<li>발전사업허가부터 설비확인까지 인허가 대행이 포함됩니다.</li>
+<li>견적 외 품목은 제외합니다.</li>
+</ul>
+
+<footer class="q-foot">
+<p>위와 같이 견적합니다.</p>
+<p class="q-sign"><b data-v="brand"></b> <span data-v="ceo"></span> <span class="stamp" aria-label="직인 자리">인</span></p>
+</footer>
+<p class="sample-mark">샘플 · 가상 현장 · 예시 단가</p>
+</article>
+
+<article class="a4">
+<header class="q-head">
+<div>
+<p class="q-brand"><b data-v="brand"></b><span>기관 제출용</span></p>
+<h1>비용산출내역서</h1>
+</div>
+<dl class="q-meta">
+<div><dt>공사명</dt><dd><span data-v="customer"></span> 설치공사</dd></div>
+<div><dt>설비용량</dt><dd data-v="kw"></dd></div>
+<div><dt>단위</dt><dd>천원</dd></div>
+</dl>
+</header>
+
+<p class="c-lead">앞장 견적서와 같은 값에서 만들어집니다. 군청 · 에너지공단에 내는 양식으로 줄을 묶고 단위만 천원으로 바꿉니다. 사람이 다시 옮겨 적지 않으니, 두 서류의 금액이 어긋날 수 없습니다.</p>
+
+<div class="tbl-scroll q-scroll"><table class="q-tbl c-tbl">
+<thead><tr><th class="cl">대분류</th><th class="cl">중분류</th><th class="cl">소분류</th><th>내용</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>
+<tbody id="cRows"></tbody>
+<tfoot>
+<tr><td colspan="6">직접비 합계</td><td class="n" id="cDirect"></td></tr>
+<tr class="sum"><td colspan="6">총공사비 (부가세 별도)</td><td class="n" id="cTotal"></td></tr>
+</tfoot>
+</table></div>
+<p class="c-kor">총공사비 <span data-v="hangul"></span></p>
+<p class="sample-mark">샘플 · 가상 현장 · 예시 단가</p>
+</article>
+
+<script src="calc.js"></script>
+<script src="data.js"></script>
+<script src="render.js"></script>
+</body>
+</html>
