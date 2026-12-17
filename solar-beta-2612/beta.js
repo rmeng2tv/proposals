@@ -13,7 +13,19 @@
     7: ['사용전검사 신청서', '사용전검사 확인증'],
     8: ['상업운전개시확인서'], 9: ['준공검사필증'], 10: ['사업개시신고 수리'], 11: ['설비확인서']
   };
-  var VIEWS = { board: ['현장', '진행판'], sites: ['현장', '현장 대장'], docs: ['현장', '서류함'], quotes: ['영업', '견적'], staff: ['관리', '직원'] };
+  var VIEWS = { board: ['현장', '진행판'], sites: ['현장', '현장 대장'], docs: ['현장', '서류함'], quotes: ['영업', '견적'], ads: ['마케팅', '광고 성과 분석'], staff: ['관리', '직원'] };
+  // 네이버 검색광고 키워드 보고서를 올렸다고 가정한 가상 값 (최근 4주): 키워드, 브랜드, 노출, 클릭, 비용, 문의, 계약
+  var ADS = [
+    ['축사 지붕 태양광', '원솔라', 18400, 412, 1236000, 9, 1],
+    ['초경량 태양광 모듈', '원솔라', 9200, 268, 643000, 6, 1],
+    ['지붕 태양광 설치', '원솔라', 26100, 371, 1187000, 4, 0],
+    ['태양광 수익 계산', '원솔라', 31500, 505, 808000, 2, 0],
+    ['공장 지붕 태양광', '재경', 12800, 296, 977000, 5, 1],
+    ['대전 태양광 업체', '재경', 6300, 214, 535000, 7, 1],
+    ['태양광 발전소 분양', '재경', 22700, 318, 1145000, 1, 0]
+  ];
+  var WEEKS = [['11월 4주', 1510000, 6], ['12월 1주', 1680000, 8], ['12월 2주', 1730000, 9], ['12월 3주', 1611000, 11]];
+  var SOURCES = [['네이버 광고', 34], ['홈페이지 검색 (광고 아님)', 9], ['블로그', 6], ['소개 · 지인', 5]];
   var QUOTE_URL = '../solar-quote-2612/quote.html';
 
   function fresh() {
@@ -39,7 +51,7 @@
   ];
 
   var sites, quotes, view, brand, docSite;
-  function init() { sites = fresh(); quotes = QUOTES0.map(function (q) { return Object.assign({}, q); }); view = 'board'; brand = 'all'; docSite = 'd'; }
+  function init() { sites = fresh(); quotes = QUOTES0.map(function (q) { return Object.assign({}, q); }); view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'board'; brand = 'all'; docSite = 'd'; }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -114,6 +126,30 @@
       '<p class="p2-note"><b>견적서 작성과 발송:</b> 현장 대장의 값(발전소 이름, 주소, 용량, 모듈)이 견적서에 자동으로 들어가고, 품목과 단가만 입력합니다. 메일로 보내면 고객은 "견적서 보기" 버튼으로 휴대폰에서 바로 열고, 보낸 날짜와 열어 본 시각이 여기에 남습니다.</p>';
   }
 
+  function adsView() {
+    var list = ADS.filter(function (a) { return brand === 'all' || a[1] === brand; });
+    var sum = function (i) { return list.reduce(function (s, a) { return s + a[i]; }, 0); };
+    var cost = sum(4), clicks = sum(3), leads = sum(5), deals = sum(6);
+    var man = function (n) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만 원'; };
+    var kpi = '<div class="p2-kpi">' +
+      '<div><p>광고비 (최근 4주)</p><strong>' + man(cost) + '</strong><small>클릭 ' + clicks.toLocaleString('ko-KR') + '회</small></div>' +
+      '<div><p>광고로 온 문의</p><strong>' + leads + '건</strong><small>전화 · 문의 접수</small></div>' +
+      '<div><p>문의 1건당 광고비</p><strong>' + (leads ? man(cost / leads) : '-') + '</strong><small>낮을수록 좋음</small></div>' +
+      '<div><p>계약까지 간 문의</p><strong>' + deals + '건</strong><small>견적 메뉴와 연결</small></div></div>';
+    var rows = list.slice().sort(function (a, b) { return (a[5] ? a[4] / a[5] : 1e12) - (b[5] ? b[4] / b[5] : 1e12); }).map(function (a) {
+      var cpl = a[5] ? a[4] / a[5] : 0, bad = !a[5] || cpl > 400000;
+      return '<tr><td>' + tag({ brand: a[1] }) + '</td><td><b>' + esc(a[0]) + '</b></td><td class="hide-m">' + a[2].toLocaleString('ko-KR') + '</td><td>' + a[3] + '<small>' + (a[3] / a[2] * 100).toFixed(1) + '%</small></td><td>' + won(a[4]) + '</td><td>' + a[5] + '건</td><td class="' + (bad ? 'bt-bad' : 'bt-good') + '">' + (a[5] ? won(Math.round(cpl)) : '문의 없음') + '</td></tr>';
+    }).join('');
+    var max = Math.max.apply(null, WEEKS.map(function (w) { return w[1]; }));
+    var bars = WEEKS.map(function (w) { return '<li><span>' + w[0] + '</span><i style="width:' + Math.round(w[1] / max * 100) + '%"></i><b>' + man(w[1]) + ' · 문의 ' + w[2] + '건</b></li>'; }).join('');
+    var tot = SOURCES.reduce(function (s, x) { return s + x[1]; }, 0);
+    var src = SOURCES.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><i style="width:' + Math.round(x[1] / tot * 100) + '%"></i><b>' + x[1] + '건</b></li>'; }).join('');
+    return kpi + '<div class="crm-card p2-table bt-mt"><table class="crm-table"><thead><tr><th>브랜드</th><th>키워드</th><th class="hide-m">노출</th><th>클릭 · 클릭률</th><th>광고비</th><th>문의</th><th>문의 1건당</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="bt-two"><div class="crm-card bt-chart"><h3 class="crm-h3">주별 광고비와 문의</h3><ul class="bt-bars">' + bars + '</ul></div>' +
+      '<div class="crm-card bt-chart"><h3 class="crm-h3">문의는 어디서 왔나 (전체)</h3><ul class="bt-bars is-src">' + src + '</ul></div></div>' +
+      '<p class="p2-note"><b>광고 성과 분석:</b> 네이버 검색광고에서 내려받은 보고서 파일을 올리면 키워드별 광고비와 클릭이 정리되고, 홈페이지 문의와 견적 · 계약 기록이 붙어 "어느 키워드가 문의와 계약을 만들었는지"가 보입니다. 문의 1건당 광고비가 높은 키워드는 빨갛게 표시해, 줄이거나 끌 키워드를 고르기 쉽게 합니다.</p>';
+  }
+
   function staffView() {
     return '<div class="crm-card p2-table"><table class="crm-table"><thead><tr><th>이름</th><th>소속</th><th>역할</th><th class="hide-m">볼 수 있는 것</th></tr></thead><tbody>' +
       STAFF.map(function (s) { return '<tr><td><span class="p2-who"><i>' + esc(s[0].slice(0, 1) === '담' ? s[0].slice(-1) : s[0].slice(0, 1)) + '</i>' + esc(s[0]) + '</span></td><td>' + esc(s[1]) + '</td><td>' + esc(s[2]) + '</td><td class="hide-m">' + esc(s[3]) + '</td></tr>'; }).join('') +
@@ -122,7 +158,7 @@
 
   function render() {
     $('crumb').textContent = VIEWS[view][0]; $('title').textContent = VIEWS[view][1];
-    $('view').innerHTML = { board: board, sites: sitesView, docs: docsView, quotes: quotesView, staff: staffView }[view]();
+    $('view').innerHTML = { board: board, sites: sitesView, docs: docsView, quotes: quotesView, ads: adsView, staff: staffView }[view]();
     document.querySelectorAll('.crm-menu[data-view]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-view') === view); });
     document.querySelectorAll('[data-brand]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-brand') === brand); });
     $('badge').textContent = sites.filter(function (x) { return x.due != null && x.due <= 7; }).length || '';
