@@ -43,7 +43,7 @@
 <svg viewBox="0 0 520 230" role="img" aria-label="축사 두 동의 지붕에 모듈 192매가 16열 12줄로 놓인 배치도">
 <rect class="roof-bg" x="4" y="8" width="252" height="210" rx="4"/>
 <rect class="roof-bg" x="264" y="8" width="252" height="210" rx="4"/>
-<g id="roofMods" class="mods"></g>
+<g data-draw="roof" class="mods"></g>
 </svg>
 <figcaption>배치 예시 · 축사 2동 (현장 실측 뒤 확정)</figcaption>
 </figure>
@@ -53,7 +53,7 @@
 <p class="label">달마다 이만큼 만듭니다</p>
 <h2>1년에 <span data-v="gen1"></span>의 전기를 만듭니다</h2>
 <p class="sub">봄과 초여름에 가장 많이, 한겨울에 가장 적게 만듭니다. 막대 위 숫자는 그 달의 발전량(MWh)입니다.</p>
-<ul class="months" id="months"></ul>
+<ul class="months" data-draw="months"></ul>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -62,7 +62,7 @@
 <p class="sub">공사금액 <span data-v="supplyMan"></span>을 자기자금으로 내시는 경우입니다. 해마다 모듈 효율이 조금씩 줄고, 운영비(공사금액의 1%)를 뺀 값입니다.</p>
 <div class="tbl-scroll"><table class="yr">
 <thead><tr><th>연차</th><th>발전량(kWh)</th><th>전기 판매</th><th>누적 손익</th></tr></thead>
-<tbody id="years"></tbody>
+<tbody data-rows="years"></tbody>
 </table></div>
 <p class="note">전력 단가(SMP)와 공급인증서(REC) 값은 시장에 따라 바뀝니다. 지금 단가 기준의 예상이며 수익을 약속하는 숫자가 아닙니다.</p>
 </div></section>

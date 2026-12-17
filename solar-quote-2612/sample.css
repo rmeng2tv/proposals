@@ -256,3 +256,91 @@ h2 small{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .q-swipe{display:none}
 @media screen and (max-width:760px){.q-swipe{display:block;margin-top:18px;font-size:12px;color:var(--muted);text-align:right}}
+
+/* ---------- VIP 제안 견적서 (일타케어 VIP 견적서와 같은 10쪽 구조) ---------- */
+.chk{padding:1px 5px;border-radius:3px;background:#FDE68A;color:#713F12;font-weight:700}
+.doc-bar-note{font-size:13.5px;color:var(--muted)}
+.v-cover{display:flex;flex-direction:column;padding:16mm 16mm 14mm;background:var(--navy);color:var(--navy-ink)}
+.vc-brand{display:flex;align-items:baseline;gap:10px;font-family:var(--head);font-size:15px;color:#fff}
+.vc-brand span{font-size:11px;letter-spacing:.1em;color:var(--navy-muted)}
+.vc-art{display:block;width:100%;margin-top:14mm}
+.vc-roof{fill:rgba(255,255,255,.06);stroke:rgba(185,198,218,.35)}
+.vc-mods rect{fill:var(--sun);opacity:.9}
+.vc-eyebrow{margin-top:auto;font-family:var(--head);font-size:12px;letter-spacing:.14em;color:var(--sun)}
+.v-cover h1{margin-top:8px;font-family:var(--head);font-size:34px;line-height:1.28;font-weight:700;letter-spacing:-.02em;color:#fff}
+.vc-kpi{display:flex;margin-top:12mm;border-top:1px solid rgba(185,198,218,.4)}
+.vc-kpi div{flex:1;padding-top:12px}
+.vc-kpi div+div{padding-left:16px;border-left:1px solid rgba(185,198,218,.4)}
+.vc-kpi dt{font-size:12px;color:var(--navy-muted)}
+.vc-kpi dd{font-family:var(--head);font-size:24px;font-weight:700;color:#fff}
+.vc-foot{margin-top:10mm;font-size:12px;color:var(--navy-muted)}
+.v-cover .sample-mark{color:var(--navy-muted)}
+
+.v-head{display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.v-en{font-family:var(--head);font-weight:700;color:var(--cta-deep)}
+.v-title{margin-top:18px;font-size:28px}
+.v-lead{margin-top:6px;font-size:14.5px;font-weight:500;color:var(--muted)}
+.v-h3{margin-top:22px;font-family:var(--head);font-size:15px;font-weight:700;color:var(--ink)}
+.v-text{margin-top:10px;font-size:13.5px;line-height:1.75}
+.v-note{margin-top:12px;font-size:12px;color:var(--muted)}
+.v-letter{margin-top:18px;display:grid;gap:12px;font-size:13.5px;line-height:1.85}
+.v-letter b{color:var(--ink)}
+.v-num{margin-top:22px;border-top:1.5px solid var(--ink)}
+.v-num li{display:grid;grid-template-columns:28px 150px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:vn}
+.v-num li::before{content:counter(vn,decimal-leading-zero);font-family:var(--head);font-weight:700;color:var(--cta-deep)}
+.v-num b{color:var(--ink)}
+.v-sign{margin-top:22px;text-align:right;font-size:14px}
+.v-kpi{display:flex;margin-top:18px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.v-kpi div{flex:1;padding:10px 0 12px}
+.v-kpi div+div{padding-left:14px;border-left:1px solid var(--line)}
+.v-kpi dt{font-size:11.5px;color:var(--muted)}
+.v-kpi dd{font-family:var(--head);font-size:21px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.v-info{width:100%;margin-top:16px;border-collapse:collapse;font-size:12.5px}
+.v-info th,.v-info td{padding:8px;border-bottom:1px solid #E5E9EF;text-align:left;vertical-align:top}
+.v-info tbody th{width:96px;background:#F4F6F9;font-weight:700;color:var(--ink);white-space:nowrap}
+.v-info thead th{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);background:#F4F6F9;color:var(--ink)}
+.v-wide tbody th{width:110px}
+.v-roof{margin-top:18px}
+.v-roof svg{display:block;width:100%;height:auto}
+.v-roof figcaption{margin-top:6px;font-size:11.5px;color:var(--muted);text-align:center}
+.v-months{height:170px;margin-top:22px;padding-bottom:22px}
+.v-months .bar b{font-size:10.5px}
+.v-months i{font-size:10.5px;bottom:-20px}
+.v-yr{margin-top:10px;font-size:13px}
+.v-yr td{padding:8px 10px}
+.v-flow{margin-top:20px;counter-reset:vf}
+.v-flow li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:12px 0;border-bottom:1px solid var(--line);counter-increment:vf}
+.v-flow li::before{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;content:counter(vf)}
+.v-flow b{font-size:14.5px;color:var(--ink)}
+.v-flow span{font-size:13px}
+.v-gantt{width:100%;margin-top:18px;border-collapse:collapse;font-size:11.5px}
+.v-gantt th{padding:6px 4px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);background:#F4F6F9;color:var(--ink);font-weight:700}
+.v-gantt td{padding:7px 4px;border-bottom:1px solid #E5E9EF}
+.v-gantt td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.v-gantt td:nth-child(2){color:var(--muted);white-space:nowrap}
+.v-gantt td:nth-child(n+3){width:7%;border-left:1px solid #EEF1F5}
+.v-gantt .on,.lg.on{background:var(--navy)}
+.v-gantt .wait,.lg.wait{background:repeating-linear-gradient(135deg,var(--sun) 0 4px,#FCEBC6 4px 8px)}
+.lg{display:inline-block;width:14px;height:10px;margin:0 4px 0 2px;vertical-align:-1px}
+.lg.wait{margin-left:10px}
+@media print{.doc-bar-note{display:none}.v-cover{padding:16mm}}
+@media screen and (max-width:760px){
+  .doc-bar-note{display:none}
+  .v-cover{padding:24px 18px}
+  .v-cover h1{font-size:26px}
+  .vc-kpi dd{font-size:18px}
+  .v-kpi{flex-wrap:wrap}
+  .v-kpi div{flex:1 1 45%}
+  .v-kpi div:nth-child(3){padding-left:0;border-left:0}
+  .v-num li{grid-template-columns:28px 1fr}
+  .v-num li span{grid-column:2}
+  .v-info th,.v-info td{display:block;width:auto!important}
+  .v-gantt{min-width:520px}
+}
+.v-num{counter-reset:vn}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.docs.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.doc-for{font-size:14px;font-weight:700;color:var(--muted)}
+@media screen and (max-width:960px){.docs.three{grid-template-columns:minmax(0,1fr)}}
+.v-cmp td:last-child{font-weight:700;color:var(--navy)}
+.v-cmp thead th:first-child{background:transparent;border-top-color:transparent}
