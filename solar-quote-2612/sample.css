@@ -379,5 +379,9 @@ h2 small{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}
   .v-office{float:none;width:auto;margin:14px 0 0}
 }
 .v-ph img,.v-strip img,.v-refs img,.v-office img,.refs-strip img{height:auto}
+.v-big{margin-top:16px}
+.v-big img{aspect-ratio:16/9;object-position:50% 60%}
+.v-wide-ph{margin-top:14px}
+.v-wide-ph img{aspect-ratio:16/9}
 .doc-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);background:#fff;margin-bottom:8px}
 .doc-img.low{object-position:50% 78%}
