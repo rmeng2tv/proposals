@@ -344,3 +344,40 @@ h2 small{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}
 @media screen and (max-width:960px){.docs.three{grid-template-columns:minmax(0,1fr)}}
 .v-cmp td:last-child{font-weight:700;color:var(--navy)}
 .v-cmp thead th:first-child{background:transparent;border-top-color:transparent}
+
+/* ---------- 사진 (2차) ---------- */
+.vc-brand em{margin-left:auto;font-family:var(--text);font-style:normal;font-size:12px;letter-spacing:0;color:var(--navy-muted)}
+.vc-photo{position:relative;margin:9mm -16mm 0;height:150mm;overflow:hidden}
+.vc-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.vc-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(29,58,102,0),var(--navy))}
+.vc-photo figcaption{position:absolute;right:16mm;top:10px;z-index:1;font-size:10.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.v-cover h1{position:relative;z-index:1}
+.v-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;align-items:start}
+.v-two .v-roof{margin-top:0}
+.v-ph img,.v-strip img,.v-refs img,.v-office img{display:block;width:100%;object-fit:cover;border-radius:3px;background:var(--bg2)}
+.v-ph img{aspect-ratio:16/10}
+.v-ph figcaption,.v-strip figcaption{margin-top:5px;font-size:11px;color:var(--muted)}
+.v-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.v-strip img{aspect-ratio:4/3}
+.v-refs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 10px;margin-top:10px}
+.v-refs img{aspect-ratio:16/9}
+.v-refs figcaption{display:flex;justify-content:space-between;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.v-refs b{color:var(--ink)}
+.v-office{float:right;width:40%;margin:14px 0 6px 18px}
+.v-office img{aspect-ratio:4/3}
+.v-office figcaption{margin-top:4px;font-size:11px;color:var(--muted);text-align:right}
+.v-page:last-of-type .v-h3{clear:both}
+.pp-hero{background:linear-gradient(rgba(23,35,58,.86),rgba(29,58,102,.78)),url(img/hero.webp) center 40%/cover}
+.refs-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.refs-strip img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.refs-strip figcaption{margin-top:8px;font-size:15px;color:var(--muted)}
+.refs-strip b{color:var(--ink);margin-right:6px}
+@media screen and (max-width:760px){
+  .vc-photo{margin:20px -18px 0;height:220px}
+  .vc-photo figcaption{right:18px}
+  .v-two,.v-strip,.v-refs,.refs-strip{grid-template-columns:1fr}
+  .v-office{float:none;width:auto;margin:14px 0 0}
+}
+.v-ph img,.v-strip img,.v-refs img,.v-office img,.refs-strip img{height:auto}
+.doc-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);background:#fff;margin-bottom:8px}
+.doc-img.low{object-position:50% 78%}
