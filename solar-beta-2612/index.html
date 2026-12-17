@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>업무 시스템 베타 예상 화면 · 재경에너지 · 원솔라솔루션</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="p2.css">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+
+<div class="crm">
+  <aside class="crm-side">
+    <p class="crm-brand">업무 시스템<span>재경에너지 · 원솔라솔루션</span></p>
+    <div class="p2-user"><span class="p2-avatar" aria-hidden="true">박</span><p><b>박유영 이사</b><small>관리자 · 접속 중</small></p></div>
+    <p class="crm-sec">현장</p>
+    <button type="button" class="crm-menu" data-view="board">진행판<i id="badge"></i></button>
+    <button type="button" class="crm-menu" data-view="sites">현장 대장</button>
+    <button type="button" class="crm-menu" data-view="docs">서류함</button>
+    <p class="crm-sec">영업</p>
+    <button type="button" class="crm-menu" data-view="quotes">견적</button>
+    <p class="crm-sec">관리</p>
+    <button type="button" class="crm-menu" data-view="staff">직원</button>
+  </aside>
+
+  <div class="crm-main">
+    <header class="crm-head">
+      <div>
+        <p class="crm-crumb" id="crumb"></p>
+        <h1 class="crm-title" id="title"></h1>
+      </div>
+      <div class="bt-brand" role="group" aria-label="브랜드">
+        <button type="button" data-brand="all" class="is-on">전체</button>
+        <button type="button" data-brand="재경">재경에너지</button>
+        <button type="button" data-brand="원솔라">원솔라</button>
+      </div>
+    </header>
+    <p class="p2-sample">베타 예상 화면입니다. 현장 이름과 숫자는 모두 가상 값입니다.</p>
+    <div id="view"></div>
+  </div>
+</div>
+
+<div class="p2-drawer" id="drawer" hidden>
+  <div class="p2-drawer-in" id="detail" role="dialog" aria-label="현장 상세"></div>
+</div>
+
+<div class="dm-toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="dm-bar" aria-label="예상 화면">
+  <p class="dm-bar-title">업무 시스템 베타 예상 화면<span>저장되거나 발송되지 않습니다</span></p>
+  <div class="dm-bar-btns"><button type="button" id="reset">처음부터 다시</button></div>
+</nav>
+
+<script src="beta.js"></script>
+</body>
+</html>

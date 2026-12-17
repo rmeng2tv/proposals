@@ -1,0 +1,54 @@
+/* 업무 시스템 베타 예상 화면: ../demo/demo.css + ../demo2/p2.css 위에 얹는다 */
+.bt-brand{display:flex;gap:4px;padding:3px;border:1px solid #e2e8f0;border-radius:999px;background:#fff}
+.bt-brand button{padding:6px 12px;border:0;border-radius:999px;background:none;font:inherit;font-size:13px;font-weight:600;color:#475569;cursor:pointer}
+.bt-brand button.is-on{background:#1e293b;color:#fff}
+
+.bt-tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;background:#e0e7ff;color:#3730a3}
+.bt-tag.is-one{background:#fef3c7;color:#92400e}
+.bt-dday{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f1f5f9;color:#475569}
+.bt-dday.is-hot{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
+/* 진행판 */
+.bt-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.bt-col{background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:10px;min-height:240px}
+.bt-col h2{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.bt-col h2 small{font-weight:500;color:#94a3b8}
+.bt-card{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-top:8px;cursor:pointer}
+.bt-card:hover{border-color:#93b4f5}
+.bt-card b{display:block;font-size:13.5px;margin:4px 0 2px}
+.bt-card span{display:block;font-size:12px;color:#64748b;line-height:1.45}
+.bt-card .bt-next{margin-top:6px;color:#1e293b;font-weight:600}
+.bt-empty{font-size:12px;color:#94a3b8;padding:8px 2px}
+
+/* 상세: 12단계 */
+.bt-stage{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin:16px 0 4px}
+.bt-stage li{height:8px;border-radius:2px;background:#e2e8f0}
+.bt-stage li.is-done{background:#10b981}
+.bt-stage li.is-now{background:#2563eb}
+.bt-stagename{font-size:12.5px;color:#64748b}
+.bt-rec li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #f1f5f9;font-size:13px}
+.bt-rec li span{color:#64748b}
+
+/* 서류함 */
+.bt-docs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid #f1f5f9;font-size:13.5px}
+.bt-docs li:first-child{border-top:0}
+.bt-docs small{display:block;font-size:11.5px;color:#94a3b8}
+.bt-docs .is-miss{color:#94a3b8}
+.bt-file{font-size:12px;font-weight:600;color:#047857}
+.bt-need{font-size:12px;font-weight:700;color:#b91c1c}
+.bt-grp{margin:14px 0 6px;font-size:13px;font-weight:700;color:#334155}
+
+/* 견적 */
+.bt-log{margin-top:4px;font-size:11.5px;color:#64748b}
+.bt-act{display:flex;gap:6px}
+.bt-act a,.bt-act button{height:30px;padding:0 10px;border-radius:6px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.bt-act a{border:1px solid #cbd5e1;color:#334155;background:#fff}
+.bt-act button{border:0;background:#2563eb;color:#fff;font:inherit;font-size:12.5px;font-weight:600}
+
+@media (max-width:1100px){.bt-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .bt-cols{grid-template-columns:minmax(0,1fr)}
+  .bt-col{min-height:0}
+  .crm-head{flex-wrap:wrap;gap:10px}
+}
+.bt-card .bt-tag,.bt-card .bt-dday{display:inline-block;margin-right:4px}
