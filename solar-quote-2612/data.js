@@ -13,13 +13,13 @@
     issued: '2026년 12월 17일',
     validDays: 14,
     customer: '햇살농장 태양광발전소',
-    owner: '김○○ 대표님',
-    siteAddr: '충청남도 서천군 ○○면 ○○리 ○○',
+    owner: '김정호 대표님',
+    siteAddr: '충청남도 서천군 마서면 일원',
     roof: '축사 지붕 (샌드위치 패널)',
     roofArea: 620,
     module: { model: 'JY1-72H520PC', watt: 520, count: 192, kgPerM2: 2.9 },
     inverter: '100kW × 1대',
-    staff: '박○○ 과장',
+    staff: '박지훈 과장',
     // 고객용 견적서 8줄 = 기관용 비용산출내역서의 같은 줄 (cat: 산출내역서의 소분류)
     items: [
       { name: '초경량 태양광 모듈', spec: '520W · KS 인증', qty: 192, unit: '매', price: 300000, cat: '기자재비' },

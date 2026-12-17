@@ -385,3 +385,10 @@ h2 small{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}
 .v-wide-ph img{aspect-ratio:16/9}
 .doc-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);background:#fff;margin-bottom:8px}
 .doc-img.low{object-position:50% 78%}
+.v-steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:vs;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.v-steps li{counter-increment:vs;padding:12px;border:1px solid var(--line);border-radius:3px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.v-steps li::before{content:counter(vs);display:block;font-family:var(--head);font-size:18px;font-weight:700;color:var(--sun-ink,var(--navy))}
+.v-steps b{display:block;margin:4px 0 3px;font-size:13.5px;color:var(--ink)}
+.v-signbox td{height:40px}
+.v-signcell{text-align:right;color:var(--muted)}
+@media screen and (max-width:760px){.v-steps{grid-template-columns:1fr 1fr}}
