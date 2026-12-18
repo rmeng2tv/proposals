@@ -3,7 +3,7 @@
    단가는 시안용 예시 값이다 (실제 단가표를 받으면 바꾼다). 수익 계산은 ../demo/calc.js (검증: scripts/verify_demo_calc.js) */
 (function (root) {
   var SITE = {
-    brand: '원솔라솔루션',
+    brand: '원솔라',
     brandEn: 'ONE SOLAR SOLUTION',
     phone: '042-622-6893',
     bizNo: '',
