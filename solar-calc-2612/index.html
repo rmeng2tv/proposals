@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>예상 수익 계산 시안 · 원솔라</title>
+<meta name="description" content="원솔라 홈페이지에 넣을 예상 수익 계산기 시안입니다. 직접 움직여 보시고 기준을 골라 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rmeng2tv.github.io/proposals/solar-calc-2612/">
+<meta property="og:title" content="예상 수익 계산 시안 · 원솔라">
+<meta property="og:description" content="직접 움직여 보시고 기준 네 가지를 골라 주세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<header class="cd-top">
+  <div class="cd-in">
+    <span class="cd-label">원솔라 홈페이지 시안</span>
+    <h1>예상 수익 계산</h1>
+    <p>홈페이지에 넣을 계산기입니다. 직접 움직여 보시고, 아래 네 가지 기준을 골라 주세요.<br>고른 내용은 맨 아래 단추로 복사해 카카오톡에 붙여 주시면 됩니다.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="cd-sec">
+  <div class="cd-in">
+    <span class="cd-step">1</span>
+    <h2>먼저 움직여 보세요</h2>
+    <p class="cd-sub">홈페이지에는 이 부분이 들어갑니다. 용량을 바꾸면 아래 숫자가 바로 바뀝니다.</p>
+
+    <div class="cd-field">
+      <label class="cd-field-name" for="cd-kw">설치 용량</label>
+      <div class="cd-kw">
+        <input class="cd-num" type="text" inputmode="decimal" id="cd-kw" value="100" autocomplete="off">
+        <span>kW</span>
+      </div>
+      <input class="cd-range" type="range" id="cd-kw-range" min="3" max="500" step="1" value="100" aria-label="설치 용량 막대">
+      <div class="cd-chips" id="cd-kw-chips">
+        <button type="button" data-kw="3">주택 3kW</button>
+        <button type="button" data-kw="30">매장 30kW</button>
+        <button type="button" data-kw="100">창고·축사 100kW</button>
+        <button type="button" data-kw="300">공장 300kW</button>
+      </div>
+    </div>
+
+    <div class="cd-field" id="cd-type-field">
+      <span class="cd-field-name" id="cd-type-name">설치하는 곳</span>
+      <div class="cd-radios" role="radiogroup" aria-labelledby="cd-type-name">
+        <label><input type="radio" name="type" value="building" checked><span>건물 지붕</span></label>
+        <label><input type="radio" name="type" value="land"><span>땅</span></label>
+      </div>
+    </div>
+
+    <dl class="cd-result">
+      <div><dt>연평균 예상 발전량</dt><dd id="cd-out-gen"></dd></div>
+      <div><dt>연평균 예상 매출</dt><dd id="cd-out-rev"></dd></div>
+      <div><dt>월평균 예상 매출</dt><dd id="cd-out-month"></dd></div>
+    </dl>
+    <p class="cd-basis" id="cd-out-basis"></p>
+    <p class="cd-basis">예시 계산입니다. 실제 발전량과 매출은 설치 조건, 날씨, 전력 거래 가격에 따라 달라집니다.</p>
+  </div>
+</section>
+
+<section class="cd-sec cd-sec--soft">
+  <div class="cd-in">
+    <span class="cd-step">2</span>
+    <h2>기준을 골라 주세요</h2>
+    <p class="cd-sub">받은 자료마다 기준이 달라서, 같은 용량이라도 금액이 다르게 나옵니다. 고를 때마다 위 계산기와 오른쪽 금액이 바로 바뀝니다.</p>
+
+    <fieldset class="cd-pick">
+      <legend><span>①</span>하루에 몇 시간 발전한다고 볼까요</legend>
+      <label class="cd-opt"><input type="radio" name="hours" value="3.6" checked><span class="cd-opt-main"><b>시안 1 · 3.6시간</b><small>재경에너지 브로슈어의 예상 판매금액 표</small></span><span class="cd-opt-val" data-val="hours:3.6"></span></label>
+      <label class="cd-opt"><input type="radio" name="hours" value="4.11631"><span class="cd-opt-main"><b>시안 2 · 4.12시간</b><small>경제성분석 엑셀 (정확히는 4.11631시간)</small></span><span class="cd-opt-val" data-val="hours:4.11631"></span></label>
+      <label class="cd-opt"><input type="radio" name="hours" value="3.32"><span class="cd-opt-main"><b>시안 3 · 3.32시간</b><small>에너지공단 플랫폼 방식 (대전 대덕구 일사량으로 계산)</small></span><span class="cd-opt-val" data-val="hours:3.32"></span></label>
+      <label class="cd-opt"><input type="radio" name="hours" value="custom"><span class="cd-opt-main"><b>직접 입력</b><span class="cd-inline"><input class="cd-num cd-num--s" type="text" inputmode="decimal" id="cd-hours-custom" placeholder="예: 3.8" aria-label="하루 발전시간 직접 입력">시간</span></span><span class="cd-opt-val" data-val="hours:custom"></span></label>
+    </fieldset>
+
+    <fieldset class="cd-pick">
+      <legend><span>②</span>전기 파는 값은 어떻게 넣을까요</legend>
+      <label class="cd-opt"><input type="radio" name="mode" value="market" checked><span class="cd-opt-main"><b>시안 1 · SMP와 REC를 따로</b><small>경제성분석 엑셀 방식. 20년 동안 매년 0.8%씩 줄어드는 것을 반영합니다</small>
+        <span class="cd-inline">SMP<input class="cd-num cd-num--s" type="text" inputmode="decimal" id="cd-smp" value="140" aria-label="SMP">원</span>
+        <span class="cd-inline">REC<input class="cd-num cd-num--m" type="text" inputmode="numeric" id="cd-rec" value="70,000" aria-label="REC">원</span></span><span class="cd-opt-val" data-val="mode:market"></span></label>
+      <label class="cd-opt"><input type="radio" name="mode" value="simple"><span class="cd-opt-main"><b>시안 2 · 단가 한 칸으로</b><small>브로슈어 방식. 발전량에 단가만 곱합니다</small>
+        <span class="cd-inline">1kWh에<input class="cd-num cd-num--s" type="text" inputmode="decimal" id="cd-price" value="200" aria-label="판매 단가">원</span></span><span class="cd-opt-val" data-val="mode:simple"></span></label>
+    </fieldset>
+
+    <fieldset class="cd-pick" id="cd-weight-pick">
+      <legend><span>③</span>건물 지붕의 REC 가중치는 얼마로 할까요</legend>
+      <label class="cd-opt"><input type="radio" name="weight" value="1.5" checked><span class="cd-opt-main"><b>시안 1 · 1.5</b><small>경제성분석 엑셀의 가중치 표 (건축물 3,000kW 미만)</small></span><span class="cd-opt-val" data-val="weight:1.5"></span></label>
+      <label class="cd-opt"><input type="radio" name="weight" value="1.2"><span class="cd-opt-main"><b>시안 2 · 1.2</b><small>같은 엑셀의 예시에 넣어 두신 값</small></span><span class="cd-opt-val" data-val="weight:1.2"></span></label>
+      <p class="cd-note" id="cd-weight-note"></p>
+    </fieldset>
+
+    <fieldset class="cd-pick">
+      <legend><span>④</span>초경량 모듈은 발전량을 낮춰 잡을까요</legend>
+      <label class="cd-opt"><input type="radio" name="cut" value="0" checked><span class="cd-opt-main"><b>시안 1 · 낮추지 않는다</b><small>일반 모듈과 같은 발전량으로 계산</small></span><span class="cd-opt-val" data-val="cut:0"></span></label>
+      <label class="cd-opt"><input type="radio" name="cut" value="custom"><span class="cd-opt-main"><b>시안 2 · 낮춰 잡는다</b><small>지붕에 눕혀 붙이면 기울여 세울 때보다 발전량이 적을 수 있습니다</small><span class="cd-inline"><input class="cd-num cd-num--s" type="text" inputmode="decimal" id="cd-cut-custom" placeholder="예: 10" aria-label="낮출 비율">% 낮춤</span></span><span class="cd-opt-val" data-val="cut:custom"></span></label>
+    </fieldset>
+  </div>
+</section>
+
+<section class="cd-sec">
+  <div class="cd-in">
+    <span class="cd-step">3</span>
+    <h2>고른 내용 보내기</h2>
+    <p class="cd-sub">더 말씀하실 것이 있으면 적어 주세요. 단추를 누르면 아래 글이 복사됩니다.</p>
+    <label class="cd-field-name" for="cd-memo">의견 (선택)</label>
+    <textarea class="cd-memo" id="cd-memo" rows="3" placeholder="예: SMP와 REC 값은 분기마다 바꾸고 싶습니다"></textarea>
+    <pre class="cd-summary" id="cd-summary"></pre>
+    <button class="cd-btn" type="button" id="cd-copy">고른 내용 복사하기</button>
+    <p class="cd-copied" id="cd-copied" role="status" hidden>복사했습니다. 카카오톡에 붙여 넣어 보내 주세요.</p>
+
+    <details class="cd-how">
+      <summary>계산 방법 자세히 보기</summary>
+      <ul>
+        <li>연평균 발전량 = 용량(kW) × 하루 발전시간 × 365일</li>
+        <li>SMP와 REC를 따로 넣는 방식: 첫해 발전량을 평균의 1.078배로 잡고 해마다 0.8%씩 줄여 20년을 계산한 뒤 평균을 냅니다. 매출 = 발전량 × SMP + 발전량 × REC ÷ 1,000 × 가중치. 경제성분석 엑셀의 예시(56.66kW)와 20년 숫자가 같게 나오는 것을 확인했습니다.</li>
+        <li>단가 한 칸 방식: 매출 = 연 발전량 × 단가. 브로슈어 표(3kW, 5kW, 10kW)와 같은 숫자가 나오는 것을 확인했습니다.</li>
+        <li>땅(일반부지)의 가중치는 엑셀 표를 따릅니다: 100kW 미만 1.2, 100kW 이상 1.0, 3,000kW 이상 0.8.</li>
+        <li>공사비, 대출, 운영비, 세금은 넣지 않았습니다.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<div class="cd-bar" aria-hidden="true"><div class="cd-in"><span id="cd-bar-kw"></span><strong id="cd-bar-rev"></strong></div></div>
+
+<script src="calc.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
