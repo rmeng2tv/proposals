@@ -18,7 +18,8 @@
     return Uint8Array.from(s, function (c) { return c.charCodeAt(0); });
   }
   function unlock(name) {
-    return fetch(name).then(function (r) {
+    // 견본을 고쳐 올리면 바로 보이게, 저장된 파일을 쓰기 전에 새 파일이 있는지 서버에 묻는다
+    return fetch(name, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('network');
       return r.arrayBuffer();
     }).then(function (buf) {
