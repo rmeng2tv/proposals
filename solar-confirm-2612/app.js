@@ -200,8 +200,7 @@
     if (!data) return;
     var before = JSON.stringify(get(calcNo()).calc);
     if (!reread()) return;
-    if (solo === 'calc' && document.activeElement !== $('cf-calc-memo')) { $('cf-calc-memo').value = get(calcNo()).memo || ''; grow($('cf-calc-memo')); }
-    if (solo) return;
+    if (solo) { if (document.activeElement !== side()) fillSide(); return; }
     var picked = JSON.stringify(get(calcNo()).calc) !== before, top = window.scrollY;
     var on = document.activeElement && document.activeElement.getAttribute('aria-label');
     if (picked) part = 1;
@@ -211,6 +210,29 @@
     var again = on && document.querySelector('textarea[aria-label="' + on + '"]');
     if (again) again.focus({ preventScroll: true });
   }
+
+  // 새 창의 메모 칸: 견본은 1-1, 계산기는 1-8 의 "직접 쓰기" 칸과 같은 값이다. 쓰는 대로 저장된다
+  function side() { return $(solo === 'calc' ? 'cf-calc-memo' : 'cf-view-memo'); }
+  function sideNo() { return solo === 'calc' ? calcNo() : data.parts[0].items[0].no; }
+  function fillSide() { side().value = get(sideNo()).memo || ''; grow(side()); }
+  function sideInput() {
+    reread();
+    get(sideNo()).memo = this.value;
+    grow(this);
+    save();
+  }
+  $('cf-calc-memo').addEventListener('input', sideInput);
+  $('cf-view-memo').addEventListener('input', sideInput);
+  // 화면 가운데에 있는 쪽을 "VIP형 8쪽: " 처럼 메모 끝에 넣는다
+  $('cf-view-page').addEventListener('click', function () {
+    var box = $('cf-pages'), t = side(), middle = window.innerHeight / 2, n = 1;
+    Array.from(box.children).forEach(function (f, i) { if (f.getBoundingClientRect().top < middle) n = i + 1; });
+    t.value = (t.value.trim() ? t.value.replace(/\s+$/, '') + '\n' : '') + viewName(box.dataset.kind + n) + ': ';
+    t.dispatchEvent(new Event('input'));
+    t.focus();
+    t.setSelectionRange(t.value.length, t.value.length);
+    t.scrollTop = t.scrollHeight;
+  });
 
   // 견본: 쪽마다 풀어서 그림으로 보여 준다 (카카오톡 안 브라우저는 PDF 를 못 여는 경우가 있다)
   function showView(code) {
@@ -230,6 +252,7 @@
     $('cf-viewer-title').textContent = name + ' 견본';
     document.title = name + ' 견본';
     $('cf-viewer').hidden = false;
+    if (document.activeElement !== side()) fillSide();
     if (first > 1 && box.children[first - 1]) box.children[first - 1].scrollIntoView(); else window.scrollTo(0, 0);
   }
   function load(name, img, cap) {
@@ -255,18 +278,10 @@
     });
     frame.src = CALC;
     document.title = '수익 계산기';
-    $('cf-calc-memo').value = get(calcNo()).memo || '';
     $('cf-calc').hidden = false;
-    grow($('cf-calc-memo'));
-    window.addEventListener('resize', function () { grow($('cf-calc-memo')); });
+    fillSide();
+    window.addEventListener('resize', function () { grow(side()); });
   }
-  // 계산기 창의 메모는 1-8 의 "직접 쓰기" 칸과 같은 값이다. 단추를 누르지 않고 닫아도 남는다
-  $('cf-calc-memo').addEventListener('input', function () {
-    reread();
-    get(calcNo()).memo = this.value;
-    grow(this);
-    save();
-  });
   $('cf-calc-use').addEventListener('click', function () {
     var doc = $('cf-calc-frame').contentDocument, sum = doc && doc.getElementById('cd-summary');
     if (!sum) return;

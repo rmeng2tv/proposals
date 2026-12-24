@@ -91,11 +91,17 @@ dialog::backdrop { background: rgba(11,22,64,.6); }
 .cf-send .cf-msg { min-height: 27px; font-weight: 700; color: var(--navy); }
 .cf-send-btns { display: grid; gap: 8px; margin-top: 8px; }
 @media (min-width: 680px) { .cf-samples { grid-template-columns: repeat(3, 1fr); } .cf-samples > a:nth-child(3) { grid-column: auto; } .cf-top h1 { font-size: 40px; } .cf-pages { padding: 24px; } }
+.cf-sheet-foot p { margin-top: 10px; font-size: 14px; color: var(--gray); }
+@media (max-width: 999px) { .cf-sheet--view .cf-sheet-foot { display: none; } }
 @media (min-width: 680px) { .cf-phone { display: none; } }
 @media (min-width: 1000px) {
   .cf-sheet--calc { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 380px; max-width: 1320px; }
   .cf-sheet--calc .cf-sheet-head { grid-column: 1 / -1; }
   .cf-sheet--calc iframe { height: 100%; }
+  .cf-sheet--view { display: grid; grid-template-columns: minmax(0, 1fr) 380px; align-items: start; max-width: 1320px; }
+  .cf-sheet--view .cf-sheet-head { grid-column: 1 / -1; height: 65px; }
+  .cf-sheet--view .cf-sheet-head span { display: none; }
+  .cf-sheet--view .cf-sheet-foot { position: sticky; top: 65px; height: calc(100vh - 65px); height: calc(100dvh - 65px); }
   .cf-sheet-foot { display: flex; flex-direction: column; min-height: 0; padding: 20px; border-top: 0; border-left: 1px solid var(--line); }
   .cf-sheet-foot textarea { flex: 1; max-height: none; margin: 10px 0 14px; padding: 12px 14px; }
 }
