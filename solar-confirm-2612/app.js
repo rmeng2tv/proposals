@@ -110,7 +110,7 @@
 
   var LEAD = {
     1: '견본의 노란 표시 번호가 아래 번호입니다. 가장 먼저 부탁드립니다.',
-    2: '모르시는 것은 비워 두셔도 됩니다. 2-10부터는 1월 8일 홈페이지 오픈에 필요합니다.',
+    2: '모르시는 것은 비워 두셔도 됩니다. 2-10부터는 홈페이지에 넣을 내용입니다. 화면은 완성한 뒤 따로 보여 드리겠습니다.',
     3: '저희가 먼저 이렇게 넣어 두었습니다. 다른 것만 적어 주세요. 나중에도 바꿀 수 있습니다.',
     4: '가지고 계신 것만 눌러 주세요. 개인정보가 있을 수 있으니 파일은 메일이나 카톡으로 보내 주세요.'
   };
@@ -193,8 +193,15 @@
       });
       frame.src = CALC;
     }
+    $('cf-calc-memo').value = get(calcNo()).memo || '';
     $('cf-calc').showModal();
   }
+  // 계산기 창의 메모는 1-8 의 "직접 쓰기" 칸과 같은 값이다. 단추를 누르지 않고 닫아도 남는다
+  $('cf-calc-memo').addEventListener('input', function () {
+    var t = document.querySelector('[aria-label="' + calcNo() + ' 직접 쓰기"]');
+    if (t) { t.value = this.value; t.dispatchEvent(new Event('input')); }
+    else { get(calcNo()).memo = this.value; save(); }
+  });
   $('cf-calc-use').addEventListener('click', function () {
     var doc = $('cf-calc-frame').contentDocument, sum = doc && doc.getElementById('cd-summary');
     if (!sum) return;
