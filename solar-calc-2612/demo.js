@@ -157,5 +157,8 @@
     else fallback();
   });
 
+  // 확인 페이지 안에서 열릴 때(?embed=1): 복사 안내와 단추를 감춘다. 고른 값은 바깥 페이지가 읽어 간다.
+  if (/[?&]embed=1/.test(location.search)) document.body.classList.add('is-embed');
+
   render();
 })();

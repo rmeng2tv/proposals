@@ -103,3 +103,6 @@ button { background: none; border: 0; cursor: pointer; }
   .cd-opt-val { margin-left: 32px; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* 확인 페이지 안에 띄울 때 */
+.is-embed .cd-only-page, .is-embed #cd-copy, .is-embed #cd-copied, .is-embed .cd-bar { display: none; }

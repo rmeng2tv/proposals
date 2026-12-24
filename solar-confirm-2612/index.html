@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>원솔라 확인 요청</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="원솔라 확인 요청">
+<meta property="og:description" content="견본을 보시고 눌러서 답해 주세요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="cf-top">
+  <div class="cf-in">
+    <p class="cf-brand">알맹이컴퍼니</p>
+    <h1>원솔라 확인 요청</h1>
+    <p id="cf-intro">불러오는 중입니다.</p>
+    <div class="cf-samples" id="cf-samples" hidden>
+      <button type="button" data-view="g1">견적서 일반형 <span>1쪽</span></button>
+      <button type="button" data-view="v1">견적서 VIP형 <span>10쪽</span></button>
+      <button type="button" data-calc>수익 계산기</button>
+      <a href="https://onesolar.co.kr/" target="_blank" rel="noopener">홈페이지</a>
+    </div>
+  </div>
+</header>
+<nav class="cf-tabs" id="cf-tabs" aria-label="질문 묶음" hidden></nav>
+<main class="cf-in" id="cf-main"></main>
+<footer class="cf-bar" id="cf-bar" hidden>
+  <div class="cf-in">
+    <p><b id="cf-count"></b><span id="cf-saved" role="status">답은 이 기기에 자동으로 저장됩니다</span></p>
+    <button type="button" class="cf-btn" id="cf-send">보내기</button>
+  </div>
+</footer>
+
+<dialog class="cf-sheet" id="cf-viewer" aria-labelledby="cf-viewer-title">
+  <div class="cf-sheet-head"><b id="cf-viewer-title"></b><button type="button" class="cf-close" data-close>닫기</button></div>
+  <div class="cf-pages" id="cf-pages"></div>
+</dialog>
+
+<dialog class="cf-sheet" id="cf-calc" aria-label="수익 계산기">
+  <div class="cf-sheet-head"><b>수익 계산기</b><button type="button" class="cf-close" data-close>닫기</button></div>
+  <iframe id="cf-calc-frame" title="수익 계산기"></iframe>
+  <div class="cf-sheet-foot"><button type="button" class="cf-btn" id="cf-calc-use">이 기준으로 답하기</button></div>
+</dialog>
+
+<dialog class="cf-send" id="cf-send-box" aria-labelledby="cf-send-title">
+  <h2 id="cf-send-title">답변 보내기</h2>
+  <p id="cf-send-note"></p>
+  <pre id="cf-text" tabindex="0"></pre>
+  <p class="cf-msg" id="cf-msg" role="status"></p>
+  <div class="cf-send-btns">
+    <button type="button" class="cf-btn" id="cf-share">카톡·메일로 보내기</button>
+    <button type="button" class="cf-btn cf-btn--line" id="cf-copy">답변 복사하기</button>
+    <button type="button" class="cf-close" data-close>닫기</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
