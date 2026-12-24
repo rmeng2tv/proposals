@@ -268,7 +268,7 @@
   if (!window.crypto || !crypto.subtle || !window.HTMLDialogElement) { fail('이 브라우저에서는 열리지 않습니다. 크롬이나 사파리에서 열어 주세요.'); return; }
   crypto.subtle.importKey('raw', bytes(hash), 'AES-GCM', false, ['decrypt']).then(function (k) { key = k; return unlock('data.bin'); }).then(function (buf) {
     data = JSON.parse(new TextDecoder().decode(buf));
-    $('cf-intro').textContent = '박유영 이사님, 견본을 보시고 눌러서 답해 주세요. 나눠서 하셔도 이어집니다. 다 하신 뒤 "보내기"를 눌러 주셔야 저희가 받습니다.';
+    $('cf-intro').textContent = '이사님, 견본을 보시고 눌러서 답해 주세요. 나눠서 하셔도 이어집니다. 다 하신 뒤 "보내기"를 눌러 주셔야 저희가 받습니다.';
     data.parts.forEach(function (p) {
       var b = el('button', '', p.title.split(':')[0].replace(' 확인', '')); b.type = 'button';
       b.append(el('small')); b.addEventListener('click', function () { go(p.no); });
