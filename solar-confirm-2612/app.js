@@ -1,24 +1,25 @@
-// 고객 확인 페이지. 내용은 링크의 # 뒤 열쇠로 풀고, 답은 이 기기(localStorage)에만 둔다. 보내기는 고객이 직접 한다.
+// 고객 확인 페이지. 내용은 링크의 # 뒤 열쇠로 푼다. 답은 store.js 가 이 기기와 서버에 자동으로 저장하고, 고객은 마지막에 최종 제출만 누른다.
 (function () {
   'use strict';
-  var STORE = 'solar-confirm-2612';
   var CALC = '../solar-calc-2612/?embed=1';
   var $ = function (id) { return document.getElementById(id); };
-  // 주소: #열쇠 = 질문 화면, #열쇠&v8 = VIP형 견본 8쪽, #열쇠&calc = 계산기. 견본과 계산기는 새 창에서 열린다
-  var hash = location.hash.slice(1).split('&'), solo = kindOf(hash[1]);
-  var data, key, part = 1, answers = {}, blobs = {}, seen = null, opened = 0;
+  // 주소: #열쇠 = 질문 화면, #열쇠&v8 = VIP형 견본 8쪽, #열쇠&calc = 계산기. 견본과 계산기는 새 창에서 열린다.
+  // &test 를 붙이면 시험용이다. 답이 고객 것과 따로 저장된다
+  var here = parse(), hash = here.list, solo = kindOf(hash[1]), SLUG = 'solar-confirm-2612' + (here.test ? '-test' : '');
+  var data, key, part = 1, answers = {}, blobs = {}, opened = 0, told = '', saved = {}, submitted = {};
+  var store = window.confirmStore(SLUG, status, sync, function (state) { submitted = state; status(); });
   reread();
 
   function kindOf(code) { return code === 'calc' ? 'calc' : /^[gv]\d+$/.test(code || '') ? 'view' : ''; }
-  // 창이 여럿이라 다른 창이 저장한 답을 다시 읽는다. 달라졌을 때만 true
+  function parse() {
+    var bits = location.hash.slice(1).split('&'), test = bits.indexOf('test') > 0;
+    return { list: bits.filter(function (b) { return b !== 'test'; }), home: bits[0] + (test ? '&test' : ''), test: test };
+  }
+  // 다른 창이나 기기에서 답이 바뀌었을 때만 true
   function reread() {
-    try {
-      var raw = localStorage.getItem(STORE);
-      if (!raw || raw === seen) return false;
-      answers = JSON.parse(raw) || {};
-      seen = raw;
-      return true;
-    } catch (e) { return false; }
+    var next = store.changed();
+    if (next) answers = next;
+    return !!next;
   }
 
   function el(tag, cls, text) {
@@ -46,13 +47,16 @@
     return !!a && !!((a.pick && a.pick.length) || (a.memo && a.memo.trim()) || a.calc || (a.rows && Object.keys(a.rows).length));
   }
   function save() {
-    try {
-      var raw = JSON.stringify(answers);
-      localStorage.setItem(STORE, raw);
-      seen = raw;
-      $('cf-saved').textContent = '이 기기에 저장했습니다';
-    } catch (e) { $('cf-saved').textContent = '저장이 막힌 브라우저입니다. 닫기 전에 보내 주세요'; }
+    answers = store.commit(answers);
     if (!solo) count();
+  }
+  function time(at) { return at.toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+  function status(kind, at) {
+    if (kind) saved = { kind: kind, at: at };
+    var after = submitted.submitted_at && (submitted.changed_after_submit ? '제출한 뒤 고치셨습니다. 최종 제출을 다시 눌러 주세요' : time(new Date(submitted.submitted_at)) + ' 제출하셨습니다');
+    $('cf-saved').textContent = saved.kind === 'offline' ? '아직 서버에 저장되지 않았습니다. 연결되면 다시 저장합니다'
+      : saved.kind === 'saving' ? '저장하는 중입니다'
+      : told || after || (saved.at ? time(saved.at) + ' 저장했습니다' : '답은 자동으로 저장됩니다');
   }
   function must() { return data.parts[0].items.concat(data.parts[1].items); }
   function count() {
@@ -157,7 +161,7 @@
       }
       main.append(item);
     });
-    var next = el('button', 'cf-btn cf-next', part < 4 ? '다음: ' + data.parts[part].title.split(':')[0] : '답변 보내기');
+    var next = el('button', 'cf-btn cf-next', part < 4 ? '다음: ' + data.parts[part].title.split(':')[0] : '최종 제출');
     next.type = 'button';
     next.addEventListener('click', function () { if (part < 4) go(part + 1); else openSend(); });
     main.append(next);
@@ -169,7 +173,7 @@
 
   // 견본과 계산기는 새 창으로 연다. 견본을 보면서 질문 화면에 바로 적을 수 있다
   function link(a, code) {
-    a.href = '#' + hash[0] + '&' + code;
+    a.href = '#' + here.home + '&' + code;
     a.target = code === 'calc' ? 'cf-calc' : 'cf-sample';   // 이름이 같으면 이미 연 창을 다시 쓴다
     a.title = '새 창으로 열립니다';
     a.dataset.open = code;
@@ -177,7 +181,7 @@
   }
   function openWindow(event, a) {
     // 새 창을 못 여는 앱(카톡 안 브라우저 등)에서는 같은 화면이 바뀐다. 돌아왔을 때 보던 자리로 가게 적어 둔다
-    try { sessionStorage.setItem(STORE, JSON.stringify({ part: part, top: window.scrollY })); } catch (e) { /* 자리만 못 기억한다 */ }
+    try { sessionStorage.setItem(SLUG, JSON.stringify({ part: part, top: window.scrollY })); } catch (e) { /* 자리만 못 기억한다 */ }
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     // 뒤의 숫자는 같은 쪽을 다시 눌러도 그 쪽으로 가게 하려고 붙인다
     var win = window.open(a.href + (a.dataset.open === 'calc' ? '' : '&' + (++opened)), a.target);
@@ -185,15 +189,15 @@
   }
   function place() {
     try {
-      var p = JSON.parse(sessionStorage.getItem(STORE));
-      sessionStorage.removeItem(STORE);
+      var p = JSON.parse(sessionStorage.getItem(SLUG));
+      sessionStorage.removeItem(SLUG);
       return p && p.part >= 1 && p.part <= data.parts.length ? p : null;
     } catch (e) { return null; }
   }
   // 창을 닫는다. 닫히지 않는 브라우저에서는 이 화면을 질문 화면으로 바꾼다
   function leave() {
     window.close();
-    setTimeout(function () { if (!window.closed) location.hash = hash[0]; }, 300);
+    setTimeout(function () { if (!window.closed) location.hash = here.home; }, 300);
   }
   // 다른 창에서 답이 바뀌면 이 화면에도 보인다
   function sync() {
@@ -311,18 +315,44 @@
       if (lines.length) out.push('', p.no + '부 ' + p.title.split(':')[0], lines.join('\n\n'));
     });
     if (left.length) out.push('', '아직 답하지 않음: ' + left.join(', '));
-    return { text: out.join('\n'), left: left.length };
+    return { text: out.join('\n'), left: left.length, sign: out.slice(1).join('\n') };
   }
   function openSend() {
     var r = result();
     $('cf-text').textContent = r.text;
-    $('cf-send-note').textContent = (r.left ? '아직 ' + r.left + '개가 비어 있습니다. 지금까지 답하신 것만 먼저 보내셔도 됩니다. ' : '') + '아래 내용이 저희에게 전달되도록 카톡이나 메일로 보내 주세요.';
+    $('cf-send-note').textContent = r.left ? '아직 ' + r.left + '개가 비어 있습니다. 지금까지 답하신 것만 먼저 제출하시고, 나중에 더 답해서 다시 제출하셔도 됩니다.' : '1부와 2부를 모두 답하셨습니다. 제출하신 뒤에도 고쳐서 다시 제출하실 수 있습니다.';
     $('cf-msg').textContent = '';
-    $('cf-share').hidden = !navigator.share;
-    $('cf-copy').className = navigator.share ? 'cf-btn cf-btn--line' : 'cf-btn';
+    $('cf-submit').hidden = $('cf-submit').disabled = false;
+    $('cf-copy').hidden = true;
     $('cf-send-box').showModal();
   }
-  function copied() { $('cf-msg').textContent = '복사했습니다. 카톡 대화창에 붙여 넣어 보내 주세요.'; }
+  $('cf-submit').addEventListener('click', function () {
+    var b = this, r = result();
+    b.disabled = true;
+    $('cf-text').textContent = r.text;
+    $('cf-msg').textContent = '제출하는 중입니다.';
+    store.submit(r.text, r.left, r.sign).then(function () {
+      b.hidden = true;
+      $('cf-copy').hidden = true;
+      $('cf-send-note').textContent = '';
+      $('cf-msg').textContent = '제출했습니다. 감사합니다. 고치실 것이 있으면 답을 바꾸고 다시 제출해 주세요.';
+      told = '';
+      status();
+    }, function () {
+      b.disabled = false;
+      $('cf-copy').hidden = false;
+      $('cf-msg').textContent = '제출하지 못했습니다. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 답변을 복사해 메일로 보내 주세요.';
+    });
+  });
+  $('cf-save').addEventListener('click', function () {
+    var b = this;
+    b.disabled = true;
+    store.flush().then(function () {
+      told = '저장했습니다. 나중에 같은 링크로 이어서 하실 수 있습니다';
+      setTimeout(function () { told = ''; status(); }, 6000);
+    }, function () { /* 못 올린 까닭은 status 가 보여 준다 */ }).then(function () { b.disabled = false; status(); });
+  });
+  function copied() { $('cf-msg').textContent = '복사했습니다. 메일이나 카톡에 붙여 넣어 보내 주세요.'; }
   function copyOld() {
     var range = document.createRange(), sel = getSelection(), ok = false;
     range.selectNodeContents($('cf-text')); sel.removeAllRanges(); sel.addRange(range);
@@ -332,11 +362,6 @@
   $('cf-copy').addEventListener('click', function () {
     var text = $('cf-text').textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(copied, copyOld); else copyOld();
-  });
-  $('cf-share').addEventListener('click', function () {
-    navigator.share({ title: '원솔라 확인 답변', text: $('cf-text').textContent }).then(function () { $('cf-msg').textContent = '보내셨다면 닫으셔도 됩니다.'; }, function (e) {
-      if (e.name !== 'AbortError') $('cf-msg').textContent = '바로 보내기가 안 됩니다. "답변 복사하기"를 눌러 주세요.';
-    });
   });
   $('cf-send').addEventListener('click', openSend);
   document.addEventListener('click', function (event) {
@@ -351,8 +376,8 @@
   window.addEventListener('pageshow', sync);
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('hashchange', function () {
-    var now = location.hash.slice(1).split('&');
-    if (data && solo === 'view' && now[0] === hash[0] && kindOf(now[1]) === 'view') showView(now[1]);
+    var now = parse();
+    if (data && solo === 'view' && now.home === here.home && kindOf(now.list[1]) === 'view') showView(now.list[1]);
     else location.reload();
   });
 
@@ -361,6 +386,7 @@
   if (!window.crypto || !crypto.subtle || !window.HTMLDialogElement) { fail('이 브라우저에서는 열리지 않습니다. 크롬이나 사파리에서 열어 주세요.'); return; }
   crypto.subtle.importKey('raw', bytes(hash[0]), 'AES-GCM', false, ['decrypt']).then(function (k) { key = k; return unlock('data.bin'); }).then(function (buf) {
     data = JSON.parse(new TextDecoder().decode(buf));
+    store.start(hash[0]);
     if (solo) {
       document.body.classList.add('cf-solo');
       history.scrollRestoration = 'manual';   // 새로 고쳐도 누른 쪽에서 시작한다
@@ -368,7 +394,8 @@
       return;
     }
     document.querySelectorAll('#cf-samples [data-open]').forEach(function (a) { link(a, a.dataset.open); });
-    $('cf-intro').textContent = '이사님, 견본을 보시고 눌러서 답해 주세요. 나눠서 하셔도 이어집니다. 다 하신 뒤 "보내기"를 눌러 주셔야 저희가 받습니다.';
+    $('cf-intro').textContent = '이사님, 견본을 보시고 눌러서 답해 주세요. 답은 자동으로 저장되니 나눠서 하셔도 됩니다. 다 하신 뒤 "최종 제출"을 눌러 주세요.';
+    $('cf-test').hidden = !here.test;
     data.parts.forEach(function (p) {
       var b = el('button', '', p.title.split(':')[0].replace(' 확인', '')); b.type = 'button';
       b.append(el('small')); b.addEventListener('click', function () { go(p.no); });
