@@ -81,15 +81,16 @@
     });
     return box;
   }
+  // 쓰는 만큼 칸이 늘어난다. 계산기 창의 칸은 CSS 의 max-height 까지만 커진다
+  function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
   function memo(no, hint, label) {
     var t = el('textarea');
     t.rows = 1;
     t.placeholder = hint || '직접 쓰기';
     t.setAttribute('aria-label', label);
     t.value = get(no).memo || '';
-    var fit = function () { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
-    t.addEventListener('input', function () { get(no).memo = t.value; fit(); save(); });
-    requestAnimationFrame(fit);
+    t.addEventListener('input', function () { get(no).memo = t.value; grow(t); save(); });
+    requestAnimationFrame(function () { grow(t); });
     return t;
   }
   function viewName(code) { return code[0] === 'g' ? '일반형' : 'VIP형 ' + code.slice(1) + '쪽'; }
@@ -199,7 +200,7 @@
     if (!data) return;
     var before = JSON.stringify(get(calcNo()).calc);
     if (!reread()) return;
-    if (solo === 'calc' && document.activeElement !== $('cf-calc-memo')) $('cf-calc-memo').value = get(calcNo()).memo || '';
+    if (solo === 'calc' && document.activeElement !== $('cf-calc-memo')) { $('cf-calc-memo').value = get(calcNo()).memo || ''; grow($('cf-calc-memo')); }
     if (solo) return;
     var picked = JSON.stringify(get(calcNo()).calc) !== before, top = window.scrollY;
     var on = document.activeElement && document.activeElement.getAttribute('aria-label');
@@ -256,11 +257,14 @@
     document.title = '수익 계산기';
     $('cf-calc-memo').value = get(calcNo()).memo || '';
     $('cf-calc').hidden = false;
+    grow($('cf-calc-memo'));
+    window.addEventListener('resize', function () { grow($('cf-calc-memo')); });
   }
   // 계산기 창의 메모는 1-8 의 "직접 쓰기" 칸과 같은 값이다. 단추를 누르지 않고 닫아도 남는다
   $('cf-calc-memo').addEventListener('input', function () {
     reread();
     get(calcNo()).memo = this.value;
+    grow(this);
     save();
   });
   $('cf-calc-use').addEventListener('click', function () {
