@@ -12,7 +12,7 @@
 <meta property="og:description" content="직접 움직여 보시고 기준 네 가지를 골라 주세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo.css?v=2">
 </head>
 <body>
 
@@ -62,6 +62,7 @@
     </dl>
     <p class="cd-basis" id="cd-out-basis"></p>
     <p class="cd-basis">예시 계산입니다. 실제 발전량과 매출은 설치 조건, 날씨, 전력 거래 가격에 따라 달라집니다.</p>
+    <p class="cd-nudge">평소 보시던 금액과 차이가 큰가요? 이 용량이면 보통 얼마로 보시는지 메모에 남겨 주세요.</p>
   </div>
 </section>
 
@@ -87,6 +88,7 @@
       <label class="cd-opt"><input type="radio" name="mode" value="simple"><span class="cd-opt-main"><b>시안 2 · 단가 한 칸으로</b><small>브로슈어 방식. 발전량에 단가만 곱합니다</small>
         <span class="cd-inline">1kWh에<input class="cd-num cd-num--s" type="text" inputmode="decimal" id="cd-price" value="200" aria-label="판매 단가">원</span></span><span class="cd-opt-val" data-val="mode:simple"></span></label>
     </fieldset>
+    <p class="cd-nudge">상담하실 때 쓰시는 SMP, REC 값이나 1kWh 단가가 따로 있으면 메모에 적어 주세요. 그 값을 기본으로 넣겠습니다.</p>
 
     <fieldset class="cd-pick" id="cd-weight-pick">
       <legend><span>③</span>건물 지붕의 REC 가중치는 얼마로 할까요</legend>
@@ -108,14 +110,14 @@
     <span class="cd-step">3</span>
     <h2>고른 내용</h2>
     <p class="cd-sub cd-only-page">더 말씀하실 것이 있으면 적어 주세요. 단추를 누르면 아래 글이 복사됩니다.</p>
-    <label class="cd-field-name cd-only-page" for="cd-memo">의견 (선택)</label>
+    <label class="cd-field-name cd-only-page" for="cd-memo">의견이나 메모 (선택)</label>
     <textarea class="cd-memo cd-only-page" id="cd-memo" rows="3" placeholder="예: SMP와 REC 값은 분기마다 바꾸고 싶습니다"></textarea>
     <pre class="cd-summary" id="cd-summary"></pre>
     <button class="cd-btn" type="button" id="cd-copy">고른 내용 복사하기</button>
     <p class="cd-copied" id="cd-copied" role="status" hidden>복사했습니다. 카카오톡에 붙여 넣어 보내 주세요.</p>
 
-    <details class="cd-how">
-      <summary>계산 방법 자세히 보기</summary>
+    <div class="cd-how">
+      <h3>계산 방법</h3>
       <ul>
         <li>연평균 발전량 = 용량(kW) × 하루 발전시간 × 365일</li>
         <li>SMP와 REC를 따로 넣는 방식: 첫해 발전량을 평균의 1.078배로 잡고 해마다 0.8%씩 줄여 20년을 계산한 뒤 평균을 냅니다. 매출 = 발전량 × SMP + 발전량 × REC ÷ 1,000 × 가중치. 경제성분석 엑셀의 예시(56.66kW)와 20년 숫자가 같게 나오는 것을 확인했습니다.</li>
@@ -123,7 +125,8 @@
         <li>땅(일반부지)의 가중치는 엑셀 표를 따릅니다: 100kW 미만 1.2, 100kW 이상 1.0, 3,000kW 이상 0.8.</li>
         <li>공사비, 대출, 운영비, 세금은 넣지 않았습니다.</li>
       </ul>
-    </details>
+    </div>
+    <p class="cd-nudge"><b>평소 쓰시던 계산기나 계산 방식이 있으신가요?</b><br>보내 주신 엑셀과 브로슈어 말고도 있으시면 메모로 남겨 주셔도 좋습니다. 파일은 메일로 보내 주시면 그 방식에 맞춰 보겠습니다.</p>
   </div>
 </section>
 
@@ -131,7 +134,7 @@
 
 <div class="cd-bar" aria-hidden="true"><div class="cd-in"><span id="cd-bar-kw"></span><strong id="cd-bar-rev"></strong></div></div>
 
-<script src="calc.js"></script>
-<script src="demo.js"></script>
+<script src="calc.js?v=2"></script>
+<script src="demo.js?v=2"></script>
 </body>
 </html>

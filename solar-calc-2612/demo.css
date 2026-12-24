@@ -69,6 +69,8 @@ button { background: none; border: 0; cursor: pointer; }
 .cd-opt > input:checked ~ .cd-opt-val { color: var(--navy); }
 .cd-note { padding: 12px 0 16px; font-size: 15px; color: var(--gray); }
 
+.cd-nudge { margin-top: 24px; padding: 16px 20px; font-size: 16px; line-height: 1.6; background: var(--tint); border-radius: var(--radius); }
+.cd-sec--soft .cd-nudge { background: #fff; }
 .cd-memo { display: block; width: 100%; margin-top: 8px; padding: 12px 16px; font-size: 17px; line-height: 1.6; background: #fff; border: 1px solid #B9C2CF; border-radius: var(--radius); resize: vertical; }
 .cd-memo:focus { outline: 0; border-color: var(--navy); }
 .cd-sec .cd-field-name { margin-top: 32px; }
@@ -78,7 +80,7 @@ button { background: none; border: 0; cursor: pointer; }
 .cd-btn:hover { background: var(--navy-deep); }
 .cd-copied { margin-top: 12px; font-weight: 700; text-align: center; color: var(--navy); }
 .cd-how { margin-top: 48px; border-top: 1px solid var(--line); }
-.cd-how summary { display: flex; align-items: center; min-height: 56px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.cd-how h3 { padding: 20px 0 10px; font-size: 19px; font-weight: 800; }
 .cd-how ul { padding: 0 0 8px 20px; font-size: 16px; color: var(--gray); }
 .cd-how li + li { margin-top: 8px; }
 
