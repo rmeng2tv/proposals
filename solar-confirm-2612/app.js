@@ -4,8 +4,22 @@
   var STORE = 'solar-confirm-2612';
   var CALC = '../solar-calc-2612/?embed=1';
   var $ = function (id) { return document.getElementById(id); };
-  var data, key, part = 1, answers = {}, blobs = {};
-  try { answers = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { answers = {}; }
+  // 주소: #열쇠 = 질문 화면, #열쇠&v8 = VIP형 견본 8쪽, #열쇠&calc = 계산기. 견본과 계산기는 새 창에서 열린다
+  var hash = location.hash.slice(1).split('&'), solo = kindOf(hash[1]);
+  var data, key, part = 1, answers = {}, blobs = {}, seen = null, opened = 0;
+  reread();
+
+  function kindOf(code) { return code === 'calc' ? 'calc' : /^[gv]\d+$/.test(code || '') ? 'view' : ''; }
+  // 창이 여럿이라 다른 창이 저장한 답을 다시 읽는다. 달라졌을 때만 true
+  function reread() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw || raw === seen) return false;
+      answers = JSON.parse(raw) || {};
+      seen = raw;
+      return true;
+    } catch (e) { return false; }
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -33,10 +47,12 @@
   }
   function save() {
     try {
-      localStorage.setItem(STORE, JSON.stringify(answers));
+      var raw = JSON.stringify(answers);
+      localStorage.setItem(STORE, raw);
+      seen = raw;
       $('cf-saved').textContent = '이 기기에 저장했습니다';
     } catch (e) { $('cf-saved').textContent = '저장이 막힌 브라우저입니다. 닫기 전에 보내 주세요'; }
-    count();
+    if (!solo) count();
   }
   function must() { return data.parts[0].items.concat(data.parts[1].items); }
   function count() {
@@ -84,13 +100,10 @@
     set.append(legend);
     if (q.html) { var body = el('div', 'cf-body'); body.innerHTML = q.html; body.querySelectorAll('a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; }); set.append(body); }
     (q.view || []).forEach(function (code) {
-      var b = el('button', 'cf-link', '견본 ' + viewName(code) + ' 보기');
-      b.type = 'button'; b.dataset.view = code; set.append(b);
+      set.append(link(el('a', 'cf-link', '견본 ' + viewName(code) + ' 보기'), code));
     });
     if (q.type === 'calc') {
-      var open = el('button', 'cf-btn cf-btn--line cf-open', '수익 계산기 열기');
-      open.type = 'button'; open.dataset.calc = '';
-      set.append(open);
+      set.append(link(el('a', 'cf-btn cf-btn--line cf-open', '수익 계산기 열기'), 'calc'));
       if (get(q.no).calc) set.append(el('div', 'cf-pickd', get(q.no).calc));
     } else if (q.type === 'matrix') {
       q.rows.forEach(function (row) {
@@ -153,67 +166,112 @@
   }
   function go(n) { part = n; render(true); }
 
+  // 견본과 계산기는 새 창으로 연다. 견본을 보면서 질문 화면에 바로 적을 수 있다
+  function link(a, code) {
+    a.href = '#' + hash[0] + '&' + code;
+    a.target = code === 'calc' ? 'cf-calc' : 'cf-sample';   // 이름이 같으면 이미 연 창을 다시 쓴다
+    a.title = '새 창으로 열립니다';
+    a.dataset.open = code;
+    return a;
+  }
+  function openWindow(event, a) {
+    // 새 창을 못 여는 앱(카톡 안 브라우저 등)에서는 같은 화면이 바뀐다. 돌아왔을 때 보던 자리로 가게 적어 둔다
+    try { sessionStorage.setItem(STORE, JSON.stringify({ part: part, top: window.scrollY })); } catch (e) { /* 자리만 못 기억한다 */ }
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // 뒤의 숫자는 같은 쪽을 다시 눌러도 그 쪽으로 가게 하려고 붙인다
+    var win = window.open(a.href + (a.dataset.open === 'calc' ? '' : '&' + (++opened)), a.target);
+    if (win) { event.preventDefault(); win.focus(); }
+  }
+  function place() {
+    try {
+      var p = JSON.parse(sessionStorage.getItem(STORE));
+      sessionStorage.removeItem(STORE);
+      return p && p.part >= 1 && p.part <= data.parts.length ? p : null;
+    } catch (e) { return null; }
+  }
+  // 창을 닫는다. 닫히지 않는 브라우저에서는 이 화면을 질문 화면으로 바꾼다
+  function leave() {
+    window.close();
+    setTimeout(function () { if (!window.closed) location.hash = hash[0]; }, 300);
+  }
+  // 다른 창에서 답이 바뀌면 이 화면에도 보인다
+  function sync() {
+    if (!data) return;
+    var before = JSON.stringify(get(calcNo()).calc);
+    if (!reread()) return;
+    if (solo === 'calc' && document.activeElement !== $('cf-calc-memo')) $('cf-calc-memo').value = get(calcNo()).memo || '';
+    if (solo) return;
+    var picked = JSON.stringify(get(calcNo()).calc) !== before, top = window.scrollY;
+    var on = document.activeElement && document.activeElement.getAttribute('aria-label');
+    if (picked) part = 1;
+    render();
+    if (picked && document.querySelector('.cf-pickd')) { document.querySelector('.cf-pickd').scrollIntoView({ block: 'center' }); return; }
+    window.scrollTo(0, top);
+    var again = on && document.querySelector('textarea[aria-label="' + on + '"]');
+    if (again) again.focus({ preventScroll: true });
+  }
+
   // 견본: 쪽마다 풀어서 그림으로 보여 준다 (카카오톡 안 브라우저는 PDF 를 못 여는 경우가 있다)
-  function openView(code) {
+  function showView(code) {
     var kind = code[0], first = Number(code.slice(1)), box = $('cf-pages');
-    $('cf-viewer-title').textContent = kind === 'g' ? '견적서 일반형' : '견적서 VIP형';
-    box.textContent = '';
-    var target;
-    for (var i = 1; i <= data.pages[kind]; i++) {
-      var f = el('figure'), img = el('img'), cap = el('figcaption', '', i + ' / ' + data.pages[kind]);
-      img.alt = $('cf-viewer-title').textContent + ' ' + i + '쪽';
-      img.width = 1240; img.height = 1754; img.style.height = 'auto';
-      f.append(img, cap); box.append(f);
-      if (i === first) target = f;
-      load(kind + i, img, cap);
+    var name = kind === 'g' ? '견적서 일반형' : '견적서 VIP형';
+    if (box.dataset.kind !== kind) {
+      box.dataset.kind = kind;
+      box.textContent = '';
+      for (var i = 1; i <= data.pages[kind]; i++) {
+        var f = el('figure'), img = el('img'), cap = el('figcaption', '', i + ' / ' + data.pages[kind]);
+        img.alt = name + ' ' + i + '쪽';
+        img.width = 1240; img.height = 1754; img.style.height = 'auto';
+        f.append(img, cap); box.append(f);
+        load(kind + i, img, cap);
+      }
     }
-    $('cf-viewer').showModal();
-    box.scrollTop = target.offsetTop - box.offsetTop - 12;
+    $('cf-viewer-title').textContent = name + ' 견본';
+    document.title = name + ' 견본';
+    $('cf-viewer').hidden = false;
+    if (first > 1 && box.children[first - 1]) box.children[first - 1].scrollIntoView(); else window.scrollTo(0, 0);
   }
   function load(name, img, cap) {
     if (blobs[name]) { img.src = blobs[name]; return; }
     unlock(name + '.bin').then(function (buf) {
       blobs[name] = URL.createObjectURL(new Blob([buf], { type: 'image/webp' }));
       img.src = blobs[name];
-    }).catch(function () { cap.textContent = '불러오지 못했습니다. 닫았다가 다시 열어 주세요.'; });
+    }).catch(function () { cap.textContent = '불러오지 못했습니다. 이 창을 새로 고쳐 주세요.'; });
   }
 
   // 계산기: 같은 주소 아래에 있어 고른 값을 직접 읽는다. 다시 열면 지난번에 고른 값으로 돌려놓는다
   function calcNo() { return data.parts[0].items.filter(function (q) { return q.type === 'calc'; })[0].no; }
-  function openCalc() {
+  function showCalc() {
     var frame = $('cf-calc-frame');
-    if (!frame.src) {
-      frame.addEventListener('load', function () {
-        var saved = get(calcNo()).inputs;
-        if (!saved) return;
-        frame.contentDocument.querySelectorAll('input, textarea').forEach(function (n, i) {
-          if (saved[i] === undefined) return;
-          if (n.type === 'radio') n.checked = saved[i]; else n.value = saved[i];
-        });
-        frame.contentDocument.getElementById('cd-memo').dispatchEvent(new Event('input'));
+    frame.addEventListener('load', function () {
+      var saved = get(calcNo()).inputs;
+      if (!saved) return;
+      frame.contentDocument.querySelectorAll('input, textarea').forEach(function (n, i) {
+        if (saved[i] === undefined) return;
+        if (n.type === 'radio') n.checked = saved[i]; else n.value = saved[i];
       });
-      frame.src = CALC;
-    }
+      frame.contentDocument.getElementById('cd-memo').dispatchEvent(new Event('input'));
+    });
+    frame.src = CALC;
+    document.title = '수익 계산기';
     $('cf-calc-memo').value = get(calcNo()).memo || '';
-    $('cf-calc').showModal();
+    $('cf-calc').hidden = false;
   }
   // 계산기 창의 메모는 1-8 의 "직접 쓰기" 칸과 같은 값이다. 단추를 누르지 않고 닫아도 남는다
   $('cf-calc-memo').addEventListener('input', function () {
-    var t = document.querySelector('[aria-label="' + calcNo() + ' 직접 쓰기"]');
-    if (t) { t.value = this.value; t.dispatchEvent(new Event('input')); }
-    else { get(calcNo()).memo = this.value; save(); }
+    reread();
+    get(calcNo()).memo = this.value;
+    save();
   });
   $('cf-calc-use').addEventListener('click', function () {
     var doc = $('cf-calc-frame').contentDocument, sum = doc && doc.getElementById('cd-summary');
     if (!sum) return;
+    reread();
     var a = get(calcNo());
     a.calc = sum.textContent.split('\n').slice(1).join('\n');
     a.inputs = Array.from(doc.querySelectorAll('input, textarea'), function (n) { return n.type === 'radio' ? n.checked : n.value; });
     save();
-    $('cf-calc').close();
-    if (part !== 1) part = 1;
-    render();
-    document.querySelector('.cf-pickd').scrollIntoView({ block: 'center' });
+    leave();
   });
 
   function result() {
@@ -263,19 +321,34 @@
   });
   $('cf-send').addEventListener('click', openSend);
   document.addEventListener('click', function (event) {
-    var t = event.target.closest('[data-view], [data-calc], [data-close]');
+    var t = event.target.closest('[data-open], [data-close], [data-leave]');
     if (!t) return;
-    if (t.dataset.view) openView(t.dataset.view);
-    else if (t.dataset.calc !== undefined) openCalc();
+    if (t.dataset.open) openWindow(event, t);
+    else if (t.dataset.leave !== undefined) leave();
     else t.closest('dialog').close();
+  });
+  window.addEventListener('storage', sync);
+  window.addEventListener('focus', sync);
+  window.addEventListener('pageshow', sync);
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('hashchange', function () {
+    var now = location.hash.slice(1).split('&');
+    if (data && solo === 'view' && now[0] === hash[0] && kindOf(now[1]) === 'view') showView(now[1]);
+    else location.reload();
   });
 
   function fail(text) { $('cf-intro').textContent = text; }
-  var hash = location.hash.slice(1);
-  if (!/^[\w-]{22}$/.test(hash)) { fail('링크가 중간에 잘렸습니다. 받으신 링크를 처음부터 끝까지 다시 눌러 주세요.'); return; }
+  if (!/^[\w-]{22}$/.test(hash[0])) { fail('링크가 중간에 잘렸습니다. 받으신 링크를 처음부터 끝까지 다시 눌러 주세요.'); return; }
   if (!window.crypto || !crypto.subtle || !window.HTMLDialogElement) { fail('이 브라우저에서는 열리지 않습니다. 크롬이나 사파리에서 열어 주세요.'); return; }
-  crypto.subtle.importKey('raw', bytes(hash), 'AES-GCM', false, ['decrypt']).then(function (k) { key = k; return unlock('data.bin'); }).then(function (buf) {
+  crypto.subtle.importKey('raw', bytes(hash[0]), 'AES-GCM', false, ['decrypt']).then(function (k) { key = k; return unlock('data.bin'); }).then(function (buf) {
     data = JSON.parse(new TextDecoder().decode(buf));
+    if (solo) {
+      document.body.classList.add('cf-solo');
+      history.scrollRestoration = 'manual';   // 새로 고쳐도 누른 쪽에서 시작한다
+      if (solo === 'view') showView(hash[1]); else showCalc();
+      return;
+    }
+    document.querySelectorAll('#cf-samples [data-open]').forEach(function (a) { link(a, a.dataset.open); });
     $('cf-intro').textContent = '이사님, 견본을 보시고 눌러서 답해 주세요. 나눠서 하셔도 이어집니다. 다 하신 뒤 "보내기"를 눌러 주셔야 저희가 받습니다.';
     data.parts.forEach(function (p) {
       var b = el('button', '', p.title.split(':')[0].replace(' 확인', '')); b.type = 'button';
@@ -283,6 +356,9 @@
       $('cf-tabs').append(b);
     });
     ['cf-samples', 'cf-tabs', 'cf-bar'].forEach(function (id) { $(id).hidden = false; });
+    var back = place();
+    if (back) part = back.part;
     render();
+    if (back) window.scrollTo(0, back.top);
   }).catch(function (e) { fail(e.message === 'network' || e instanceof TypeError ? '불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고쳐 주세요.' : '링크가 맞지 않습니다. 받으신 링크를 다시 눌러 주세요.'); });
 })();

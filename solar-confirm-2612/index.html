@@ -11,7 +11,7 @@
 <meta property="og:description" content="견본을 보시고 눌러서 답해 주세요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="cf-top">
@@ -20,9 +20,10 @@
     <h1>원솔라 확인 요청</h1>
     <p id="cf-intro">불러오는 중입니다.</p>
     <div class="cf-samples" id="cf-samples" hidden>
-      <button type="button" data-view="g1">견적서 일반형 <span>1쪽</span></button>
-      <button type="button" data-view="v1">견적서 VIP형 <span>21쪽</span></button>
-      <button type="button" data-calc>수익 계산기</button>
+      <a data-open="g1">견적서 일반형 <span>1쪽</span></a>
+      <a data-open="v1">견적서 VIP형 <span>21쪽</span></a>
+      <a data-open="calc">수익 계산기</a>
+      <p>새 창으로 열립니다. 창을 오가며 답을 적으셔도 그대로 남습니다.</p>
     </div>
   </div>
 </header>
@@ -35,16 +36,16 @@
   </div>
 </footer>
 
-<dialog class="cf-sheet" id="cf-viewer" aria-labelledby="cf-viewer-title">
-  <div class="cf-sheet-head"><b id="cf-viewer-title"></b><button type="button" class="cf-close" data-close>닫기</button></div>
+<section class="cf-sheet" id="cf-viewer" aria-labelledby="cf-viewer-title" hidden>
+  <div class="cf-sheet-head"><div><b id="cf-viewer-title"></b><span>의견은 질문 화면에 적어 주세요</span></div><button type="button" class="cf-close" data-leave>닫기</button></div>
   <div class="cf-pages" id="cf-pages"></div>
-</dialog>
+</section>
 
-<dialog class="cf-sheet" id="cf-calc" aria-label="수익 계산기">
-  <div class="cf-sheet-head"><b>수익 계산기</b><button type="button" class="cf-close" data-close>닫기</button></div>
+<section class="cf-sheet cf-sheet--calc" id="cf-calc" aria-label="수익 계산기" hidden>
+  <div class="cf-sheet-head"><b>수익 계산기</b><button type="button" class="cf-close" data-leave>닫기</button></div>
   <iframe id="cf-calc-frame" title="수익 계산기"></iframe>
   <div class="cf-sheet-foot"><label for="cf-calc-memo">의견이나 메모 <span>쓰는 대로 저장됩니다</span></label><textarea id="cf-calc-memo" rows="2" placeholder="예: SMP 값은 분기마다 바꾸고 싶습니다"></textarea><button type="button" class="cf-btn" id="cf-calc-use">이 기준으로 답하기</button></div>
-</dialog>
+</section>
 
 <dialog class="cf-send" id="cf-send-box" aria-labelledby="cf-send-title">
   <h2 id="cf-send-title">답변 보내기</h2>
@@ -57,6 +58,6 @@
     <button type="button" class="cf-close" data-close>닫기</button>
   </div>
 </dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
