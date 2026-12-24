@@ -64,7 +64,7 @@
     $('cf-count').textContent = all.length + '개 중 ' + all.filter(function (q) { return answered(q.no); }).length + '개 답함';
     document.querySelectorAll('#cf-tabs button').forEach(function (b, i) {
       var items = data.parts[i].items, done = items.filter(function (q) { return answered(q.no); }).length;
-      b.querySelector('small').textContent = i < 2 ? done + ' / ' + items.length : i === 2 ? (answers.same ? '확인함' : '다른 것만') : '있는 것만';
+      b.querySelector('small').textContent = i < 2 ? (done === items.length ? '모두 답함' : done + ' / ' + items.length) : i === 2 ? (answers.same ? '확인함' : '다른 것만') : '있는 것만';
     });
   }
 
@@ -167,7 +167,7 @@
     main.append(next);
     document.querySelectorAll('#cf-tabs button').forEach(function (b, i) { if (i === part - 1) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     count();
-    if (scroll) window.scrollTo(0, $('cf-tabs').offsetTop);
+    if (scroll) window.scrollTo(0, $('cf-guide').offsetTop);
   }
   function go(n) { part = n; render(true); }
 
@@ -397,11 +397,11 @@
     $('cf-intro').textContent = '이사님, 견본을 보시고 눌러서 답해 주세요. 답은 자동으로 저장되니 나눠서 하셔도 됩니다. 다 하신 뒤 "최종 제출"을 눌러 주세요.';
     $('cf-test').hidden = !here.test;
     data.parts.forEach(function (p) {
-      var b = el('button', '', p.title.split(':')[0].replace(' 확인', '')); b.type = 'button';
-      b.append(el('small')); b.addEventListener('click', function () { go(p.no); });
+      var b = el('button'); b.type = 'button';
+      b.append(el('i', '', p.no), el('span', '', p.title.split(':')[0].replace(' 확인', '')), el('small')); b.addEventListener('click', function () { go(p.no); });
       $('cf-tabs').append(b);
     });
-    ['cf-samples', 'cf-tabs', 'cf-bar'].forEach(function (id) { $(id).hidden = false; });
+    ['cf-samples', 'cf-guide', 'cf-tabs', 'cf-bar'].forEach(function (id) { $(id).hidden = false; });
     var back = place();
     if (back) part = back.part;
     render();
