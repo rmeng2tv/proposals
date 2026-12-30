@@ -13,7 +13,7 @@ var S={
  cta:'상단의 "상담 신청" 버튼으로 신청합니다.',
  home:[
  ['hero',{t:'건물에 부담 없이,<br>초경량으로 붙이는 태양광',s:'어떤 공간에 태양광을 설치하고 싶으신가요?',c:['발전사업 솔루션','매장·주택 솔루션','공공 솔루션']},'첫 화면','전체 화면 사진 위에 한 문장과 솔루션 카드 3개가 있습니다.'],
- ['wide',{t:'발전사업 솔루션',s:'설치할 수 없던 건물이 수익을 내는 공간으로',b:'자세히 보기'},'솔루션 소개','발전사업, 매장·주택, 공공을 화면 하나씩 차례로 보여 줍니다. 그림은 첫 번째 화면입니다.'],
+ ['wide',{t:'발전사업 솔루션',s:'설치할 수 없던 건물이 수익을 내는 공간으로',b:'자세히 보기'},'솔루션 소개','발전사업, 매장·주택, 공공을 화면 하나씩 차례로 보여 줍니다.'],
  ['cards',{t:'최근 시공 사례',c:['현장 이름 · 용량','현장 이름 · 용량','현장 이름 · 용량'],b:'시공 사례 전체 보기'},'시공 사례','최근 현장 3곳을 사진으로 보여 줍니다.'],
  ['steps',{t:'태양광은 설치 전에 꼭 확인할 것이 있습니다',c:['한전 전선에 자리가 있는지','건물과 공간이 맞는지','비용과 수익이 얼마나 될지'],b:'무료 사전 확인 신청'},'설치 전 확인','주소가 필요한 이유 3가지를 설명하고 상담 신청으로 보냅니다.'],
  ['foot',{c:['대표번호','상담 신청','진행 현황 조회']},'하단','대표번호와 바로 가기, 회사 정보가 있습니다.']],
@@ -38,11 +38,11 @@ var S={
  ['foot',{c:['무료견적','전화문의','카톡상담']},'아래 고정 버튼','어느 위치에서나 화면 아래에 늘 보입니다.']],
  good:['사업 범위가 넓고 든든해 보입니다','사업이 늘면 한 줄씩 더하면 됩니다'],care:['처음 온 분은 15개 가운데 무엇이 맞는지 스스로 골라야 합니다','시세, 뉴스, 영상은 꾸준히 채워야 합니다','사업마다 보여 줄 사진과 실적, 상담할 분이 필요합니다'],
  cmp:['사업소개 한 메뉴에 15개','대표 영상과 오늘의시세','사업을 골라 읽은 뒤 주소 남기기','회사 규모와 사업 범위를 보여 줄 때']},
-3:{title:'내게 맞는 사업을 찾아 주는 구성',lead:'질문 5개에 답하면 알맞은 사업을 먼저 알려 드리고, 무료 진단과 견적으로 이어집니다. 사업별 홍보·안내 페이지는 프로모션 메뉴에 모읍니다. 아래에서 직접 눌러 보세요.',
+3:{title:'내게 맞는 사업을 찾아 주는 구성',lead:'질문 5개에 답하면 알맞은 사업을 먼저 알려 드리고, 무료 진단과 견적으로 이어집니다. 사업별 홍보·안내 페이지는 프로모션 메뉴에 모읍니다.',
  menu:[['내게 맞는 사업 찾기',[['5단계 진단','new','첫 화면의 질문 5개를 한 화면으로 엽니다.'],['예상 수익 계산','','용량을 아는 분이 바로 계산합니다.']]],['사업소개',[ROOF,STORE,PUB]],['초경량 모듈',[['모듈 소개','',LIGHT[0][2]],LIGHT[1],LIGHT[2]]],['시공 사례',CASES],['회사소개',ABOUT],['고객지원',HELP],['프로모션',[['모아보기','new','홍보하거나 안내할 페이지를 카드로 모으는 메뉴입니다. 원솔라가 하는 모든 사업을 목적별로 나누어 보여 줍니다. 준비 중인 영농형, 햇빛소득마을, 건물일체형, 한전 수전 합리화도 여기에서 소개합니다.'],['상세 화면','new','카드를 누르면 나오는 홍보·안내 페이지입니다. 설명, 조건, 절차, 신청 양식이 한 화면에 이어집니다.']]]],
  cta:'어느 화면에서나 "무료 진단 받기" 버튼이 보입니다.',
  home:[
- ['quiz',{t:'어디에 설치하고 싶으신가요?',c:['공장·창고 지붕','축사 지붕','상가·매장','땅·농지']},'5단계 진단','들어오자마자 첫 질문이 나옵니다. 위에서 눌러 보신 화면입니다.'],
+ ['quiz',{t:'어디에 설치하고 싶으신가요?',c:['공장·창고 지붕','축사 지붕','상가·매장','땅·농지']},'5단계 진단','들어오자마자 첫 질문이 나옵니다. 아래 "화면 예시"에서 직접 눌러 볼 수 있습니다.'],
  ['form',{t:'알맞은 사업은 지붕 발전사업입니다',c:['설치할 곳 주소','넓이','연락처'],b:'무료 진단과 견적 받기'},'결과와 신청','질문 5개에 답하면 같은 자리에서 결과로 바뀌고, 바로 주소를 받습니다. 더 알고 싶은 분은 그 사업의 프로모션 상세로 이어집니다.'],
  ['tiles',{t:'프로모션',c:[['비어 있는 지붕,<br>전기를 파는 지붕으로','지붕 발전사업'],['무겁다고 포기한<br>지붕, 다시 진단','초경량 지붕 진단'],['공장 전기요금,<br>직접 만들어 줄이기','공장 자가소비']],b:'프로모션 모아보기'},'프로모션','많이 찾는 사업 3개를 카드로 보여 줍니다.'],
  ['cards',{t:'우리와 비슷한 현장',c:['현장 이름 · 용량','현장 이름 · 용량','현장 이름 · 용량'],b:'시공 사례 보기'},'시공 사례','실제 시공한 현장으로 믿음을 드립니다.'],
@@ -96,19 +96,24 @@ function recommend(a){var s=a.space,cut=a.goal==='save'||a.goal==='re100',r;
 
 var $=function(q){return document.querySelector(q)},esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var cur=0,ans={},at=0;
+/* 홈 화면 그림은 숨김(12-30). 다시 보이려면 true */
+var SHOW_HOME=false;
+/* 홈화면도 메뉴의 한 칸으로: 홈에 놓이는 구간을 위에서부터 적는다 */
+[1,2,3].forEach(function(n){S[n].menu.unshift(['홈화면',S[n].home.map(function(h){return [h[2],'',h[3]]})])});
 function tag(k){return k?'<span class="tag '+k+'">'+TAG[k]+'</span>':''}
 function news(n){var c=0;S[n].menu.forEach(function(m){m[1].forEach(function(p){if(p[1]==='new'||p[1]==='wait')c++})});return c}
 function show(n){cur=n;var d=S[n];
  document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t==n)});
  $('#main').innerHTML='<div class="lead"><div class="in"><h1>시안 '+n+'<br>'+d.title+'</h1><p>'+d.lead+'</p></div></div>'
- +(n==3?'<section class="stage" aria-label="5단계 진단 체험"><div class="in" id="quiz"></div></section>':'')
- +'<section class="sec'+(n==3?'':' soft')+'"><div class="in"><h2>메뉴 구성</h2><p>항목을 누르면 어떤 화면인지 설명이 나옵니다.</p><div class="gnb"><div class="cols'+(d.wide?' wide':'')+' n'+d.menu.length+'">'
+ +'<section class="sec soft"><div class="in"><h2>메뉴 구성</h2><p>항목을 누르면 어떤 화면인지 설명이 나옵니다.</p><div class="gnb"><div class="cols'+(d.wide?' wide':'')+' n'+d.menu.length+'">'
  +d.menu.map(function(m,i){return '<div class="col"><h3>'+m[0]+'</h3><div class="sub">'+m[1].map(function(p,j){return '<button class="pg" aria-pressed="false" data-p="'+i+','+j+'">'+p[0]+tag(p[1])+'</button>'}).join('')+'</div></div>'}).join('')
  +'</div><div class="info" id="info" aria-live="polite"></div><div class="cta-line">'+d.cta+'</div></div></div></section>'
- +'<section class="sec'+(n==3?' soft':'')+'"><div class="in"><h2>홈 화면 구성</h2><p>위에서 아래로 내려가며 보이는 순서입니다. 회색은 사진이나 영상이 들어갈 자리입니다.</p><ol class="home"><li class="w-top"><div class="wf"><b>ONE SOLAR</b><span>'+d.menu.map(function(m){return m[0]}).join('</span><span>')+'</span></div></li>'+rows(d.home)+'</ol></div></section>'
- +(d.pages||[]).map(function(g,i){return '<section class="sec'+(i%2?' soft':'')+'"><div class="in"><h2>'+g.t+'</h2><p>'+g.p+'</p><ol class="home sub-home">'+rows(g.rows)+'</ol></div></section>'}).join('')
- +'<section class="sec'+(n==3?'':' soft')+'"><div class="in two"><div><h2>좋은 점</h2><ul>'+d.good.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><h2>살펴볼 점</h2><ul>'+d.care.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div></section>';
- pick(n==1?'2,0':'1,0');if(n==3){ans={};at=0;quiz()}}
+ +(SHOW_HOME?'<section class="sec"><div class="in"><h2>홈 화면 구성</h2><p>위에서 아래로 내려가며 보이는 순서입니다. 회색은 사진이나 영상이 들어갈 자리입니다.</p><ol class="home"><li class="w-top"><div class="wf"><b>ONE SOLAR</b><span>'+d.menu.map(function(m){return m[0]}).join('</span><span>')+'</span></div></li>'+rows(d.home)+'</ol></div></section>':'')
+ +'<section class="sec"><div class="in two"><div><h2>좋은 점</h2><ul>'+d.good.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><h2>살펴볼 점</h2><ul>'+d.care.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div></section>'
+ +(d.pages?'<section class="sec soft"><div class="in"><h2>화면 예시</h2><p>새로 만들 화면이 어떤 모습인지 미리 보여 드립니다. 누르면 열립니다.</p><details class="ex" id="ex-quiz"><summary>5단계 진단 눌러 보기</summary><div class="stage"><div class="in" id="quiz"></div></div></details>'
+ +d.pages.map(function(g){return '<details class="ex"><summary>'+g.t+' 보기</summary><div class="ex-in"><p>'+g.p+'</p><ol class="home sub-home">'+rows(g.rows)+'</ol></div></details>'}).join('')+'</div></section>':'');
+ $('#cmpsec').classList.toggle('soft',!d.pages);
+ pick('0,0');if(n==3){ans={};at=0;quiz()}}
 function rows(a){return a.map(function(h){return '<li><div class="wf w-'+h[0]+'">'+wire(h[0],h[1])+'</div><div class="nt"><b>'+h[2]+'</b><p>'+h[3]+'</p></div></li>'}).join('')}
 function wire(k,w){var c=(w.c||[]).map(function(x){return k==='tiles'?'<li><span class="tl">'+x[0]+'</span><span class="pl">'+x[1]+tag(x[2]?'wait':'')+'</span></li>':'<li>'+(k==='cards'?'<i class="ph"></i>':'')+'<span>'+x+'</span></li>'}).join('');
  return (w.t?'<p class="wt">'+w.t+'</p>':'')+(w.s?'<p class="ws">'+w.s+'</p>':'')+(w.tabs?'<p class="wtabs"><span>'+w.tabs.join('</span><span>')+'</span></p>':'')+(c?'<ul>'+c+'</ul>':'')+(w.b?'<span class="wb">'+w.b+'</span>':'')}

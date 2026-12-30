@@ -5,7 +5,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 [hidden]{display:none!important}
-.in{max-width:1200px;margin:0 auto;padding:0 var(--x)}
+.in{max-width:1360px;margin:0 auto;padding:0 var(--x)}
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px}
 .logo svg{display:block;height:44px;width:auto}
@@ -21,10 +21,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .sec h2+p{margin-top:12px;color:var(--gray);max-width:720px}
 .gnb{margin-top:40px;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
 .cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.cols.wide{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) repeat(calc(var(--n) - 2),minmax(0,1fr))}
+.cols.wide{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2.1fr) repeat(calc(var(--n) - 3),minmax(0,1fr))}
 .col{padding:24px 12px 28px 20px}.col+.col{border-left:1px solid var(--line)}
 .col h3{font-size:18px;line-height:1.4;font-weight:700;color:var(--navy);min-height:52px;display:flex;align-items:center}
-.sub{display:grid;gap:2px}.wide .col:nth-child(2) .sub{grid-template-columns:1fr 1fr;column-gap:12px}
+.sub{display:grid;gap:2px;align-content:start}.wide .col:nth-child(3) .sub{grid-template-columns:1fr 1fr;column-gap:12px}
 .pg{display:block;width:100%;min-height:44px;padding:8px;margin-left:-8px;border:0;border-radius:var(--r);background:none;text-align:left;font-size:16px;line-height:1.45}
 .pg:hover{background:var(--soft)}.pg[aria-pressed=true]{background:var(--tint);color:var(--navy);font-weight:700}
 .tag{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--gray);white-space:nowrap}.tag.new{color:var(--navy)}.tag.wait{color:var(--accent)}
@@ -64,7 +64,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .stage{background:var(--deep);color:#fff;padding:80px 0 88px}
 .stage .in{max-width:960px}
 .prog{display:flex;align-items:center;gap:16px;font-size:16px;color:#C9D3E6}
-.bar{flex:1;height:4px;border-radius:999px;background:#2A3C60}.n5{--n:5}.n7{--n:7}.w1{width:20%}.w2{width:40%}.w3{width:60%}.w4{width:80%}.w5{width:100%}
+.bar{flex:1;height:4px;border-radius:999px;background:#2A3C60}.n5{--n:5}.n7{--n:7}.n8{--n:8}.w1{width:20%}.w2{width:40%}.w3{width:60%}.w4{width:80%}.w5{width:100%}
 .bar i{display:block;height:100%;border-radius:999px;background:#fff;transition:width .24s ease-out}
 .stage h2{margin-top:32px;font-size:44px;line-height:1.25;font-weight:800;letter-spacing:-.02em;outline:0}
 .stage .help{margin-top:12px;color:#C9D3E6;font-size:18px}
@@ -88,16 +88,24 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .btn:hover{background:var(--deep)}
 .note{margin-top:16px;font-size:16px;color:var(--gray)}
 .done{margin-top:16px;font-weight:700;color:var(--navy)}
+/* 눌러 보는 화면 예시 */
+.ex{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}.sec h2+p+.ex{margin-top:40px}
+.ex summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 28px;font-size:19px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}.ex summary::-webkit-details-marker{display:none}
+.ex summary:after{content:"열기";font-size:16px;font-weight:600;color:var(--gray)}.ex[open] summary:after{content:"닫기"}
+.ex summary:hover{background:var(--soft)}.ex summary:focus-visible{outline-offset:-3px}
+.ex-in{padding:8px 28px 40px}.ex-in .home{margin-top:24px}
 /* 비교 */
 .cmp{width:100%;margin-top:40px;border-collapse:collapse;border-top:2px solid var(--ink)}
 .cmp th,.cmp td{padding:18px 28px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .cmp thead th{font-size:19px}.cmp tbody th{width:200px}
 footer{padding:40px 0;color:var(--gray);font-size:16px;border-top:1px solid var(--line)}
-@media(max-width:1000px){.home>li{display:flex;flex-direction:column;gap:0}.home>li>.nt{order:-1;padding:28px 0 12px;border:0}.home .wf{border-top:1px solid #C9D0DC;border-radius:var(--r)}.cols,.cols.wide{grid-template-columns:1fr 1fr}.col,.col+.col{border-left:0;border-bottom:1px solid var(--line)}.wide .col:nth-child(2){grid-column:1/-1;order:-1}.col h3{min-height:0;margin-bottom:8px}}
+@media(max-width:1279px){.cols,.cols.wide{grid-template-columns:repeat(4,minmax(0,1fr))}.wide .col:nth-child(3){grid-column:span 2}.cols:not(.wide) .col:nth-child(5),.wide .col:nth-child(4){border-left:0}.cols:not(.wide) .col:nth-child(n+5),.wide .col:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(min-width:1001px) and (max-width:1279px){.wide .col:last-child{grid-column:span 2}}
+@media(max-width:1000px){.home>li{display:flex;flex-direction:column;gap:0}.home>li>.nt{order:-1;padding:28px 0 12px;border:0}.home .wf{border-top:1px solid #C9D0DC;border-radius:var(--r)}.cols,.cols.wide{grid-template-columns:1fr 1fr}.cols .col.col{border-left:0;border-top:0;border-bottom:1px solid var(--line)}.wide .col:nth-child(3){grid-column:1/-1}.col h3{min-height:0;margin-bottom:8px}}
 @media(max-width:767px){:root{--sect:64px;--x:20px}
 .top .in{flex-direction:column;align-items:stretch;gap:8px;padding-top:12px;padding-bottom:10px}.logo svg{height:32px}.tabs button{flex:1;padding:0 4px}
 .lead{padding:44px 0}.lead h1{font-size:32px}.lead p{font-size:17px}.sec h2{font-size:27px}
-.cols,.cols.wide,.wide .col:nth-child(2) .sub{grid-template-columns:1fr}.col{padding:18px 20px}.info,.cta-line{padding:20px}
+.cols,.cols.wide,.wide .col:nth-child(3) .sub{grid-template-columns:1fr}.ex summary{padding:14px 20px;font-size:18px}.ex-in{padding:0 16px 28px}.col{padding:18px 20px}.info,.cta-line{padding:20px}
 .wf{padding:24px 18px}.w-top .wf{padding:12px 18px}.w-hero,.w-quiz{padding:36px 18px}.w-hero .wt{font-size:24px}.wf ul{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 .two{grid-template-columns:1fr;gap:48px}
 .stage{padding:48px 0 56px}.stage h2{font-size:30px}.opts{grid-template-columns:1fr;gap:10px}.opts button{min-height:60px;font-size:18px}
