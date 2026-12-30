@@ -86,6 +86,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .btn:hover{background:var(--deep)}
 .note{margin-top:16px;font-size:16px;color:var(--gray)}
 .done{margin-top:16px;font-weight:700;color:var(--navy)}
+.mean{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:16px;font-size:16px;color:var(--gray)}.mean li{display:flex;gap:8px;align-items:baseline}.mean .tag{flex:none;margin:0;font-size:15px}
 /* 눌러 보는 화면 예시 */
 .ex{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}.sec h2+p+.ex{margin-top:40px}
 .ex summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 28px;font-size:19px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}.ex summary::-webkit-details-marker{display:none}
